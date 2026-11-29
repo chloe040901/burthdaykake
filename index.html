@@ -10,6 +10,26 @@
 .result-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--paper);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:12px 18px;z-index:50;text-align:center;transition:.25s;min-width:220px}.result-toast.show{opacity:1;transform:translate(-50%,0)}.result-toast small{display:block;font:9px 'DM Mono';color:var(--red);letter-spacing:1.5px}.result-toast strong{display:block;font:19px Rye;margin-top:4px}.modal-backdrop{position:fixed;inset:0;background:rgba(31,25,19,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:60}.modal-backdrop.open{display:flex}.modal{width:min(100%,390px);background:var(--paper);border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:22px}.modal h2{font:22px Rye;margin:0 0 6px}.modal p{font:11px 'DM Mono';color:#766b5b;margin:0 0 15px}.modal input{width:100%;border:1px solid #b7a98e;background:#fffdf6;padding:11px;margin-bottom:13px;outline:none}.modal input:focus{border:2px solid var(--red)}.modal-actions{display:flex;gap:9px;justify-content:flex-end}.footer-note{text-align:center;font:9px 'DM Mono';letter-spacing:1px;color:#82745f;margin:22px 0 0}
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr) 270px;gap:15px}.table-wrap{min-height:650px}.food-card{width:13.5%}}
 @media(max-width:680px){.topbar{height:62px;padding:9px 14px}.top-stamp{font-size:9px;padding:6px}.brand-mark{width:36px;height:36px}.brand-name{font-size:20px}main{padding:17px 12px 24px}.intro{align-items:start;flex-direction:column;gap:6px}.intro p{text-align:left}.layout{grid-template-columns:1fr;gap:18px}.table-wrap{min-height:660px;border-width:6px}.cards-area{inset:62px 8px 70px}.food-card{width:21%}.table-label{left:10px;top:10px}.table-note{right:10px;top:13px;font-size:8px}.table-bottom{left:10px;right:10px;bottom:10px}.table-hint{font-size:8px;max-width:120px;line-height:1.4}.retro-btn{padding:8px 9px;font-size:9px}.receipt{max-width:440px;width:100%;margin:0 auto;padding:22px 20px 30px}.receipt-actions button{font-size:10px}.footer-note{margin-top:18px}}@media(max-width:380px){.food-card{width:22%}.table-wrap{min-height:600px}.table-hint{display:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Reference-card art direction: vintage illustrated diner menu */
+.card-face{border:0;border-radius:20px;overflow:hidden}
+.card-back{border:7px solid #f2d9a6;border-radius:20px;box-shadow:inset 0 0 0 2px rgba(69,48,28,.55)}
+.card-back:before{inset:7px;border:1px solid rgba(255,244,211,.75);border-radius:10px}
+.card-front{background:var(--card-color);color:#fff0c9;border:7px solid #f1d7a2;border-radius:20px;padding:9px 8px 8px;justify-content:flex-start;box-shadow:inset 0 0 0 1px rgba(76,49,25,.5);isolation:isolate}
+.card-front:before{inset:6px;border:1px solid rgba(255,235,184,.62);border-radius:11px;z-index:-1}
+.card-front:after{content:"";position:absolute;inset:12px 10px 12px;background:repeating-conic-gradient(from -2deg at 50% 52%,rgba(255,226,157,.78) 0deg 0.65deg,transparent .75deg 9deg);mask-image:radial-gradient(ellipse at center,transparent 0 17%,#000 18% 65%,transparent 78%);opacity:.9;z-index:-1;pointer-events:none}
+.food-card.red{--card-color:#bd4c37}.food-card.green{--card-color:#65794f}.food-card.blue{--card-color:#477b89}.food-card.yellow{--card-color:#d39c32}
+.front-title{display:block;width:100%;min-height:22px;font:clamp(9px,1.05vw,14px) 'DM Sans',sans-serif;font-weight:900;letter-spacing:.25px;line-height:1.05;text-align:center;color:#fff0c9;z-index:1;overflow-wrap:anywhere}
+.food-art{display:grid;place-items:center;flex:1;width:100%;font-size:clamp(38px,4.5vw,64px);line-height:1;filter:sepia(.18) saturate(.88) drop-shadow(2px 3px 0 rgba(66,43,22,.25));z-index:1;margin:0}
+.front-chinese{display:block;width:100%;font:clamp(11px,1.15vw,16px) 'DM Sans',sans-serif;font-weight:900;line-height:1.1;text-align:center;color:#fff0c9;z-index:1;margin:2px 0 3px}
+.food-type{font:7px 'DM Mono',monospace;letter-spacing:.5px;text-align:center;color:#fff0c9;z-index:1;line-height:1.1}
+.food-number{display:none}
+.food-card{filter:drop-shadow(3px 5px 2px rgba(42,26,16,.34));}
+.food-card:hover,.food-card:focus-visible{transform:translateY(-15px) scale(1.1) rotate(0deg)!important;filter:drop-shadow(8px 12px 5px rgba(42,26,16,.4))}
+.food-card.flipped{z-index:25!important}
+.cards-area{inset:72px 10px 72px}
+@media(max-width:680px){.cards-area{inset:65px 4px 68px}.front-title{font-size:clamp(7px,2.1vw,10px)}.front-chinese{font-size:clamp(9px,2.5vw,12px)}.food-type{font-size:6px}.food-art{font-size:clamp(31px,8vw,43px)}.card-front{border-width:5px;padding:7px 4px}.card-back{border-width:5px}}
+
 </style></head><body>
 <header class="topbar"><div class="brand"><div class="brand-mark">E!</div><div><div class="brand-name">EAT! EAT! EAT!</div><div class="brand-sub">A LITTLE GAME FOR BIG APPETITES</div></div></div><div class="top-stamp">EST. 1955 · OPEN ALL DAY</div></header>
 <main><section class="intro"><div><div class="eyebrow">TODAY'S SPECIAL / NO. 016</div><h1>What's on the menu?</h1></div><p>Feeling hungry but can't decide?<br>Pick a card. Let the table decide.</p></section>
@@ -20,17 +40,39 @@
 <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><form class="modal" id="editForm"><h2 id="modalTitle">Add a little something</h2><p id="modalDescription">WRITE IT DOWN, WE'LL SAVE IT.</p><input id="dishInput" maxlength="36" autocomplete="off" placeholder="例如：奶油蘑菇意面" required><div class="modal-actions"><button type="button" class="retro-btn" id="cancelEdit">CANCEL</button><button type="submit" class="retro-btn dark">SAVE ITEM</button></div></form></div>
 <script>
 const CATEGORIES=[
-{id:'vegetables',name:'VEGETABLES',zh:'素菜',color:'red',icon:'🥗',art:['🥗','🍅','🥦','🍆'],defaults:['蔬菜沙拉','番茄芝士','蒜香西兰花','香煎茄子']},
-{id:'meat',name:'MEAT',zh:'荤菜',color:'green',icon:'🥩',art:['🥩','🍗','🍝','🍔'],defaults:['香煎牛排','烤鸡腿','奶油蘑菇意面','经典汉堡']},
-{id:'drinks',name:'DRINKS',zh:'饮品',color:'blue',icon:'🥤',art:['🥤','🧋','☕','🍋'],defaults:['柠檬苏打','珍珠奶茶','冰美式','草莓奶昔']},
-{id:'desserts',name:'DESSERTS',zh:'甜点',color:'yellow',icon:'🍰',art:['🍰','🍩','🍓','🧁'],defaults:['草莓奶油蛋糕','肉桂甜甜圈','焦糖布丁','香草纸杯蛋糕']}];
+{id:'vegetables',name:'VEGETABLE FOOD',zh:'素菜',color:'red',icon:'🥗',art:['🥗','🍕','🍚','🍝'],english:['SALAD','PIZZA','MUSHROOM RISOTTO','PESTO PASTA'],defaults:['蔬菜沙拉','番茄芝士披萨','奶油蘑菇烩饭','青酱意面']},
+{id:'meat',name:'MEAT FOOD',zh:'荤菜',color:'green',icon:'🥩',art:['🥩','🍗','🍔','🍱'],english:['STEAK','FRIED CHICKEN','CHEESE BURGER','CHAR SIU RICE'],defaults:['香煎牛排','香酥炸鸡','芝士牛肉汉堡','秘制叉烧饭']},
+{id:'drinks',name:'DRINK',zh:'饮品',color:'blue',icon:'🥤',art:['🍋','🥤','🍊','🧋'],english:['LEMON TEA','STRAWBERRY MILKSHAKE','ORANGE JUICE','ICED AMERICANO'],defaults:['冰柠檬茶','草莓奶昔','鲜榨橙汁','冰美式']},
+{id:'desserts',name:'DESSERT',zh:'甜点',color:'yellow',icon:'🍰',art:['🍰','🍩','🍦','🧇'],english:['STRAWBERRY CAKE','DONUT','ICE CREAM','STRAWBERRY WAFFLE'],defaults:['草莓奶油蛋糕','糖霜甜甜圈','香草冰淇淋','草莓华夫饼']}];
 const STORAGE_KEY='eat-eat-eat-menu-v1';const cloneDefaults=()=>Object.fromEntries(CATEGORIES.map(c=>[c.id,[...c.defaults]]));
 let menu=loadMenu(),cards=[],editing=null,toastTimer;
 function loadMenu(){try{const s=JSON.parse(localStorage.getItem(STORAGE_KEY));if(s&&CATEGORIES.every(c=>Array.isArray(s[c.id])&&s[c.id].length))return s}catch(e){}return cloneDefaults()}
 function saveMenu(){localStorage.setItem(STORAGE_KEY,JSON.stringify(menu))}
 function shuffleArray(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function makeCards(){const next=[];CATEGORIES.forEach(cat=>{const pool=shuffleArray(menu[cat.id]);for(let i=0;i<4;i++)next.push({id:cat.id+'-'+i,category:cat,item:pool[i%pool.length],art:cat.art[i%cat.art.length],flipped:false})});cards=shuffleArray(next)}
-function arrangeCards(){const area=document.getElementById('cardsArea');area.innerHTML='';const mobile=window.matchMedia('(max-width:680px)').matches;const pos=shuffleArray(Array.from({length:16},(_,i)=>({x:(i%4+.5)*25+(Math.random()*7-3.5),y:(Math.floor(i/4)+.5)*25+(Math.random()*7-3.5)})));cards.forEach((card,i)=>{const btn=document.createElement('button');btn.className='food-card '+card.category.color;btn.type='button';btn.setAttribute('aria-label','翻开'+card.category.zh+'卡牌');btn.style.left=Math.max(1,Math.min(88,pos[i].x-6))+'%';btn.style.top=Math.max(1,Math.min(65,pos[i].y-9))+'%';btn.style.transform='rotate('+Math.round(Math.random()*22-11)+'deg)';btn.style.zIndex=String(i+1);btn.innerHTML='<span class="card-inner"><span class="card-face card-back"><span class="suit-icon">'+card.category.icon+'</span><span class="suit-name">'+card.category.name+'</span><span class="suit-small">NO. '+String(i+1).padStart(2,'0')+' · EAT!</span></span><span class="card-face card-front"><span class="food-type">'+card.category.zh+' / '+card.category.name+'</span><span class="food-art">'+card.art+'</span><span class="food-name"></span><span class="food-number">EAT! EAT! EAT! · '+String(i+1).padStart(2,'0')+'</span></span></span>';btn.querySelector('.food-name').textContent=card.item;btn.addEventListener('click',()=>flipCard(card.id,btn));area.appendChild(btn)})}
+function makeCards(){const next=[];CATEGORIES.forEach(cat=>{const pool=shuffleArray(menu[cat.id]);pool.slice(0,4).forEach((item,i)=>{const original=cat.defaults.indexOf(item);const artIndex=original>=0?original:i;next.push({id:cat.id+'-'+i,category:cat,item,art:cat.art[artIndex%cat.art.length],english:cat.english[artIndex%cat.english.length],flipped:false})})});cards=shuffleArray(next)}
+function arrangeCards(){
+ const area=document.getElementById('cardsArea');area.innerHTML='';
+ const mobile=window.matchMedia('(max-width:680px)').matches;
+ const desktopSpots=[[8,13],[31,10],[57,14],[83,12],[17,37],[43,33],[70,39],[91,36],[7,65],[31,61],[57,68],[82,63],[17,88],[43,84],[69,90],[92,85]];
+ const mobileSpots=[[10,13],[38,10],[68,14],[94,12],[22,37],[52,34],[82,39],[7,36],[10,65],[40,62],[70,69],[96,65],[22,89],[52,85],[82,91],[7,87]];
+ const spots=shuffleArray(mobile?mobileSpots:desktopSpots);
+ cards.forEach((card,i)=>{
+  const btn=document.createElement('button');btn.className='food-card '+card.category.color;btn.type='button';btn.setAttribute('aria-label','翻开'+card.category.zh+'卡牌');
+  const size=(mobile?19.5:13.8)+(Math.random()*2.8-1.4);
+  btn.style.width=size+'%';
+  btn.style.left=Math.max(-2,Math.min(91,spots[i][0]-size/2+(Math.random()*3-1.5)))+'%';
+  btn.style.top=Math.max(0,Math.min(79,spots[i][1]-12+(Math.random()*4-2)))+'%';
+  btn.style.setProperty('--tilt',(Math.random()*34-17).toFixed(1)+'deg');
+  btn.style.transform='rotate(var(--tilt)) scale('+(0.94+Math.random()*.12).toFixed(2)+')';
+  btn.style.zIndex=String(2+Math.floor(Math.random()*16));
+  btn.innerHTML='<span class="card-inner"><span class="card-face card-back"><span class="suit-icon">'+card.category.icon+'</span><span class="suit-name">'+card.category.name+'</span><span class="suit-small">PICK YOUR LUCK · EAT!</span></span><span class="card-face card-front"><span class="front-title"></span><span class="food-art"></span><span class="front-chinese"></span><span class="food-type"></span></span></span>';
+  btn.querySelector('.front-title').textContent=card.english;
+  btn.querySelector('.food-art').textContent=card.art;
+  btn.querySelector('.front-chinese').textContent=card.item;
+  btn.querySelector('.food-type').textContent=card.category.name;
+  btn.addEventListener('click',()=>flipCard(card.id,btn));area.appendChild(btn)
+ })
+}
 function flipCard(id,el){const card=cards.find(c=>c.id===id);if(!card||card.flipped)return;card.flipped=true;el.classList.add('flipped');el.setAttribute('aria-label',card.item+'，已翻开');showToast(card.item,card.category.zh)}
 function showToast(name,category){const t=document.getElementById('resultToast');document.getElementById('resultName').textContent=name+' · '+category;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800)}
 function renderMenu(){const root=document.getElementById('menuSections');root.innerHTML='';let total=0;CATEGORIES.forEach(cat=>{const section=document.createElement('section');section.className='category';section.style.setProperty('--cat','var(--'+cat.color+')');const head=document.createElement('div');head.className='category-head';head.innerHTML='<span class="category-name">'+cat.name+'</span><span class="category-count">'+menu[cat.id].length+' ITEMS</span>';section.appendChild(head);const list=document.createElement('ul');list.className='dish-list';menu[cat.id].forEach((dish,index)=>{total++;const li=document.createElement('li');li.className='dish-row';const label=document.createElement('span');label.className='dish-label';label.textContent=dish;const edit=document.createElement('button');edit.className='mini-action';edit.type='button';edit.title='编辑菜品';edit.setAttribute('aria-label','编辑 '+dish);edit.textContent='✎';edit.addEventListener('click',()=>openEditor(cat.id,index));const del=document.createElement('button');del.className='mini-action';del.type='button';del.title='删除菜品';del.setAttribute('aria-label','删除 '+dish);del.textContent='×';del.addEventListener('click',()=>deleteDish(cat.id,index));li.append(label,edit,del);list.appendChild(li)});section.appendChild(list);const add=document.createElement('button');add.className='add-dish';add.type='button';add.textContent='+ ADD A DISH';add.addEventListener('click',()=>openEditor(cat.id,null));section.appendChild(add);root.appendChild(section)});document.getElementById('totalItems').textContent=total}
