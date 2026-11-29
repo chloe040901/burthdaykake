@@ -71,11 +71,24 @@
  .selected-card .food-art{height:45%}
 }
 
+
+.layout{display:block}.table-wrap{min-height:900px;overflow:hidden}.cards-area{inset:72px 310px 92px 18px}
+.table-bottom{z-index:220;left:auto;right:18px;bottom:16px;justify-content:flex-end;pointer-events:none}.table-bottom>*{pointer-events:auto}.table-hint{display:none}
+.action-row{background:rgba(245,237,218,.9);padding:6px;border:1px solid rgba(40,35,29,.65);box-shadow:3px 3px 0 rgba(40,35,29,.35)}
+.tabletop-receipt{position:absolute;z-index:30;right:24px;top:70px;bottom:78px;width:260px;overflow-y:auto;clip-path:none;border:1px solid #d4c7ae}
+.card-back{background-image:none!important}.card-back:after{display:none!important}.card-back:before{inset:9px;border:1px solid rgba(255,244,220,.55);opacity:.75}.suit-icon{display:none!important}
+.suit-name{font:clamp(13px,1.25vw,17px) Rye;letter-spacing:1.1px;max-width:90%;line-height:1.15}.suit-small{font:9px 'DM Mono';letter-spacing:1.8px;line-height:1.6;margin-top:9px}
+.food-card{transition:left .58s cubic-bezier(.2,.8,.2,1),top .58s cubic-bezier(.2,.8,.2,1),width .58s cubic-bezier(.2,.8,.2,1),transform .28s ease,filter .22s ease;transform-origin:center}
+.food-card:hover,.food-card:focus-visible{z-index:190!important;transform:translateY(-12px) scale(1.16) rotate(0deg)!important;filter:drop-shadow(9px 13px 6px rgba(42,26,16,.48))}
+.food-card.showcasing{z-index:200!important;pointer-events:none;filter:drop-shadow(12px 18px 8px rgba(30,20,12,.5))}.food-card.selected-card{z-index:100!important;filter:drop-shadow(3px 5px 3px rgba(30,20,12,.35))}
+.selected-tray{position:absolute;left:0;top:0;width:48%;height:62%;z-index:110;pointer-events:none}.tray-label{position:absolute;left:1%;top:0;color:#fff0d1;font:9px 'DM Mono';letter-spacing:1.5px;text-shadow:1px 1px #5b2b20}.selected-tray .selected-card{pointer-events:auto}
+@media(max-width:900px){.table-wrap{min-height:1000px}.cards-area{right:285px}.tabletop-receipt{width:240px;right:18px}}
+@media(max-width:680px){.table-wrap{min-height:1420px}.cards-area{inset:62px 8px 650px 8px}.tabletop-receipt{top:auto;left:12px;right:12px;bottom:74px;width:auto;height:550px;max-height:none;padding:17px 16px 25px}.table-bottom{right:10px;bottom:10px;left:10px;justify-content:flex-end}.action-row{gap:6px}.retro-btn{padding:8px 9px;font-size:9px}.selected-tray{width:58%;height:65%}.suit-name{font-size:11px}.suit-small{font-size:7px}}
+
 </style></head><body>
 <header class="topbar"><div class="brand"><div class="brand-mark">E!</div><div><div class="brand-name">EAT! EAT! EAT!</div><div class="brand-sub">A LITTLE GAME FOR BIG APPETITES</div></div></div><div class="top-stamp">EST. 1955 · OPEN ALL DAY</div></header>
 <main><section class="intro"><div><div class="eyebrow">TODAY'S SPECIAL / NO. 016</div><h1>What's on the menu?</h1></div><p>Feeling hungry but can't decide?<br>Pick a card. Let the table decide.</p></section>
-<div class="layout"><section class="table-wrap" aria-label="抽卡桌面"><div class="table-inner"></div><div class="table-label">★ THE LUCKY TABLE ★</div><div class="table-note">PICK ONE · TRUST YOUR GUT</div><div class="cards-area" id="cardsArea"><div class="serving-plate" id="servingPlate" aria-label="已选卡牌放置的白色餐盘"><div class="plate-rim"><div class="plate-inner"><span class="plate-center-mark">EAT!<br><small>GOOD FOOD · GOOD MOOD</small></span></div></div><span class="plate-empty">YOUR PICKS<br>GO HERE</span><span class="plate-count"></span></div></div><div class="table-bottom"><div class="table-hint">HOVER TO TAKE A PEEK<br>CLICK TO REVEAL YOUR BITE</div><div class="action-row"><button class="retro-btn" id="shuffleBtn">↻ SHUFFLE</button><button class="retro-btn dark" id="resetDrawBtn">RESET CARDS</button></div></div></section>
-<aside class="receipt" aria-label="菜单编辑小票"><div class="receipt-head"><div class="receipt-logo">EAT! EAT! EAT!</div><p>GOOD FOOD · GOOD MOOD</p><p>----------------------------</p><p>YOUR PERSONAL MENU</p></div><div class="receipt-meta"><span>TABLE NO. 016</span><span id="dateLabel"></span></div><div class="menu-title">✦ TODAY'S PICKING LIST</div><div id="menuSections"></div><div class="receipt-total"><span>MENU ITEMS</span><strong id="totalItems">16</strong></div><div class="receipt-footer">THANK YOU, COME AGAIN!<br>✦ MADE WITH A LITTLE HUNGER ✦</div><div class="receipt-actions"><button class="retro-btn" id="restoreBtn">RESTORE MENU</button><button class="retro-btn dark" id="shuffleReceiptBtn">SHUFFLE</button></div></aside></div>
+<div class="layout"><section class="table-wrap" aria-label="抽卡桌面"><div class="table-inner"></div><div class="table-label">★ THE LUCKY TABLE ★</div><div class="table-note">PICK ONE · TRUST YOUR GUT</div><div class="cards-area" id="cardsArea"></div><div class="table-bottom"><div class="table-hint">HOVER TO TAKE A PEEK<br>CLICK TO REVEAL YOUR BITE</div><div class="action-row"><button class="retro-btn" id="shuffleBtn">↻ SHUFFLE</button><button class="retro-btn dark" id="resetDrawBtn">RESET CARDS</button></div></div><aside class="receipt tabletop-receipt" aria-label="菜单编辑小票"><div class="receipt-head"><div class="receipt-logo">EAT! EAT! EAT!</div><p>GOOD FOOD · GOOD MOOD</p><p>----------------------------</p><p>YOUR PERSONAL MENU</p></div><div class="receipt-meta"><span>TABLE NO. 016</span><span id="dateLabel"></span></div><div class="menu-title">✦ TODAY'S PICKING LIST</div><div id="menuSections"></div><div class="receipt-total"><span>MENU ITEMS</span><strong id="totalItems">16</strong></div><div class="receipt-footer">THANK YOU, COME AGAIN!<br>✦ MADE WITH A LITTLE HUNGER ✦</div><div class="receipt-actions"><button class="retro-btn" id="restoreBtn">RESTORE MENU</button><button class="retro-btn dark" id="shuffleReceiptBtn">SHUFFLE</button></div></aside></section></div>
 <div class="footer-note">EAT WELL · LAUGH OFTEN · PICK A CARD &nbsp; ♥ &nbsp; EAT! EAT! EAT!</div></main>
 <div class="result-toast" id="resultToast" role="status" aria-live="polite"><small>TONIGHT'S LUCKY PICK</small><strong id="resultName"></strong></div>
 <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><form class="modal" id="editForm"><h2 id="modalTitle">Add a little something</h2><p id="modalDescription">WRITE IT DOWN, WE'LL SAVE IT.</p><input id="dishInput" maxlength="36" autocomplete="off" placeholder="例如：奶油蘑菇意面" required><div class="modal-actions"><button type="button" class="retro-btn" id="cancelEdit">CANCEL</button><button type="submit" class="retro-btn dark">SAVE ITEM</button></div></form></div>
@@ -116,39 +129,31 @@ function foodIllustration(name){
 }
 function makeCards(){const next=[];CATEGORIES.forEach(cat=>{const pool=shuffleArray(menu[cat.id]);pool.slice(0,4).forEach((item,i)=>{const original=cat.defaults.indexOf(item);const artIndex=original>=0?original:i;next.push({id:cat.id+'-'+i,category:cat,item,art:cat.art[artIndex%cat.art.length],english:cat.english[artIndex%cat.english.length],flipped:false})})});cards=shuffleArray(next)}
 function arrangeCards(){
- const area=document.getElementById('cardsArea');
- area.innerHTML='<div class="selected-tray" id="selectedTray"><div class="tray-label">YOUR PICKS</div></div>';
+ const area=document.getElementById('cardsArea');area.innerHTML='<div class="selected-tray" id="selectedTray"><div class="tray-label">YOUR PICKS</div></div>';
  const mobile=window.matchMedia('(max-width:680px)').matches;
- const desktopSpots=[[56,14],[76,14],[94,14],[56,40],[76,40],[94,40],[10,66],[30,66],[50,66],[70,66],[90,66],[10,92],[30,92],[50,92],[70,92],[90,92]];
- const mobileSpots=[[63,14],[89,14],[63,40],[89,40],[11,66],[37,66],[63,66],[89,66],[11,92],[37,92],[63,92],[89,92],[11,40],[37,40],[11,14],[37,14]];
- const spots=shuffleArray(mobile?mobileSpots:desktopSpots);
+ const spots=shuffleArray(Array.from({length:16},(_,i)=>({x:8+(i%4)*19+(Math.random()*8-4),y:12+Math.floor(i/4)*22+(Math.random()*8-4)})));
  cards.forEach((card,i)=>{
   const btn=document.createElement('button');btn.className='food-card '+card.category.color;btn.type='button';btn.setAttribute('aria-label','翻开'+card.category.zh+'卡牌');
-  const size=(mobile?17:12.2)+(Math.random()*1.2-.6);
-  btn.style.width=size+'%';
-  btn.style.left=Math.max(0,Math.min(100-size,spots[i][0]-size/2+(Math.random()*1.8-.9)))+'%';
-  btn.style.top=Math.max(0,Math.min(100-size*1.34,spots[i][1]-size*1.34/2+(Math.random()*1.5-.75)))+'%';
-  btn.style.setProperty('--tilt',(Math.random()*12-6).toFixed(1)+'deg');
-  btn.style.transform='rotate(var(--tilt)) scale('+(0.97+Math.random()*.05).toFixed(2)+')';
-  btn.style.zIndex=String(2+Math.floor(Math.random()*10));
+  const size=(mobile?19:15)+(Math.random()*2-1);
+  btn.style.width=size+'%';btn.style.left=Math.max(1,Math.min(79-size,spots[i].x-size/2))+'%';btn.style.top=Math.max(2,Math.min(78,spots[i].y-12))+'%';
+  btn.style.setProperty('--tilt',(Math.random()*22-11).toFixed(1)+'deg');btn.style.transform='rotate(var(--tilt)) scale('+(0.96+Math.random()*.08).toFixed(2)+')';btn.style.zIndex=String(2+Math.floor(Math.random()*16));
   btn.dataset.homeLeft=btn.style.left;btn.dataset.homeTop=btn.style.top;btn.dataset.homeWidth=btn.style.width;btn.dataset.homeTransform=btn.style.transform;
-  btn.innerHTML='<span class="card-inner"><span class="card-face card-back"><span class="suit-icon">'+card.category.icon+'</span><span class="suit-name">'+card.category.name+'</span><span class="suit-small">PICK YOUR LUCK · EAT!</span></span><span class="card-face card-front"><span class="front-title"></span><span class="food-art"></span><span class="front-chinese"></span><span class="food-type"></span></span></span>';
-  btn.querySelector('.front-title').textContent=card.english;
-  btn.querySelector('.food-art').innerHTML=foodIllustration(card.english);
-  btn.querySelector('.front-chinese').textContent=card.item;
-  btn.querySelector('.food-type').textContent=card.category.name;
+  btn.innerHTML='<span class="card-inner"><span class="card-face card-back"><span class="suit-name"></span><span class="suit-small">PICK YOUR LUCK<br>EAT!</span></span><span class="card-face card-front"><span class="front-title"></span><span class="food-art"></span><span class="front-chinese"></span><span class="food-type"></span></span></span>';
+  btn.querySelector('.suit-name').textContent=card.category.name;btn.querySelector('.front-title').textContent=card.english;btn.querySelector('.food-art').innerHTML=foodIllustration(card.english);btn.querySelector('.front-chinese').textContent=card.item;btn.querySelector('.food-type').textContent=card.category.name;
   btn.addEventListener('click',()=>flipCard(card.id,btn));area.appendChild(btn)
  })
 }
-function flipCard(id,el){
- const card=cards.find(c=>c.id===id);if(!card||card.flipped)return;
- card.flipped=true;el.classList.add('flipped','selected-card');el.setAttribute('aria-label',card.item+'，已选中');
- const tray=document.getElementById('selectedTray');
+async function flipCard(id,el){
+ const card=cards.find(c=>c.id===id);if(!card||card.flipped||el.classList.contains('showcasing'))return;
+ card.flipped=true;el.classList.add('showcasing');el.setAttribute('aria-label',card.item+'，正在展示');
+ const area=document.getElementById('cardsArea'),tray=document.getElementById('selectedTray'),rect=area.getBoundingClientRect();
+ el.style.left=((rect.width*.42-el.offsetWidth*.5)/rect.width*100)+'%';el.style.top=((rect.height*.42-el.offsetHeight*.5)/rect.height*100)+'%';el.style.width='30%';el.style.transform='rotate(0deg) scale(1.04)';el.style.zIndex='200';
+ await new Promise(r=>setTimeout(r,560));el.classList.add('flipped');
+ await new Promise(r=>setTimeout(r,1450));
+ el.classList.remove('showcasing');el.classList.add('selected-card');
  const index=cards.filter(c=>c.flipped).length-1,col=index%4,row=Math.floor(index/4);
- el.style.left=(col*24)+'%';el.style.top=(row*22+5)+'%';el.style.width='21%';
- el.style.transform='rotate('+(-2+(index%3)*2)+'deg) scale(1)';el.style.zIndex=String(50+index);
- tray.appendChild(el);tray.classList.add('has-picks');
- showToast(card.item,card.category.zh)
+ el.style.left=(col*23)+'%';el.style.top=(row*24+6)+'%';el.style.width='19%';el.style.transform='rotate('+(-3+(index%4)*2)+'deg) scale(1)';el.style.zIndex=String(100+index);
+ tray.appendChild(el);tray.classList.add('has-picks');showToast(card.item,card.category.zh)
 }
 function showToast(name,category){const t=document.getElementById('resultToast');document.getElementById('resultName').textContent=name+' · '+category;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800)}
 function renderMenu(){const root=document.getElementById('menuSections');root.innerHTML='';let total=0;CATEGORIES.forEach(cat=>{const section=document.createElement('section');section.className='category';section.style.setProperty('--cat','var(--'+cat.color+')');const head=document.createElement('div');head.className='category-head';head.innerHTML='<span class="category-name">'+cat.name+'</span><span class="category-count">'+menu[cat.id].length+' ITEMS</span>';section.appendChild(head);const list=document.createElement('ul');list.className='dish-list';menu[cat.id].forEach((dish,index)=>{total++;const li=document.createElement('li');li.className='dish-row';const label=document.createElement('span');label.className='dish-label';label.textContent=dish;const edit=document.createElement('button');edit.className='mini-action';edit.type='button';edit.title='编辑菜品';edit.setAttribute('aria-label','编辑 '+dish);edit.textContent='✎';edit.addEventListener('click',()=>openEditor(cat.id,index));const del=document.createElement('button');del.className='mini-action';del.type='button';del.title='删除菜品';del.setAttribute('aria-label','删除 '+dish);del.textContent='×';del.addEventListener('click',()=>deleteDish(cat.id,index));li.append(label,edit,del);list.appendChild(li)});section.appendChild(list);const add=document.createElement('button');add.className='add-dish';add.type='button';add.textContent='+ ADD A DISH';add.addEventListener('click',()=>openEditor(cat.id,null));section.appendChild(add);root.appendChild(section)});document.getElementById('totalItems').textContent=total}
@@ -157,13 +162,8 @@ function closeEditor(){document.getElementById('editModal').classList.remove('op
 document.getElementById('editForm').addEventListener('submit',e=>{e.preventDefault();if(!editing)return;const v=document.getElementById('dishInput').value.trim();if(!v)return;const c=editing.category,i=editing.index;if(i===null)menu[c].push(v);else menu[c][i]=v;saveMenu();renderMenu();makeCards();arrangeCards();closeEditor()});
 function deleteDish(c,i){if(menu[c].length===1){alert('每个类别至少保留一道菜哦！');return}if(!confirm('确定从菜单中删除这道菜吗？'))return;menu[c].splice(i,1);saveMenu();renderMenu();makeCards();arrangeCards()}
 function clearPlate(){
- const area=document.getElementById('cardsArea'),tray=document.getElementById('selectedTray');
- if(tray)tray.classList.remove('has-picks');
- document.querySelectorAll('.food-card').forEach(el=>{
-  el.classList.remove('flipped','selected-card');
-  el.style.width=el.dataset.homeWidth;el.style.left=el.dataset.homeLeft;el.style.top=el.dataset.homeTop;
-  el.style.transform=el.dataset.homeTransform;el.style.zIndex='';area.appendChild(el)
- })
+ const area=document.getElementById('cardsArea'),tray=document.getElementById('selectedTray');if(tray)tray.classList.remove('has-picks');
+ document.querySelectorAll('.food-card').forEach(el=>{el.classList.remove('flipped','selected-card','showcasing');el.style.width=el.dataset.homeWidth;el.style.left=el.dataset.homeLeft;el.style.top=el.dataset.homeTop;el.style.transform=el.dataset.homeTransform;el.style.zIndex='';area.appendChild(el)})
 }
 function shuffleAll(){clearPlate();makeCards();arrangeCards();document.getElementById('resultToast').classList.remove('show')}
 function resetCards(){cards.forEach(c=>c.flipped=false);clearPlate();document.getElementById('resultToast').classList.remove('show')}
