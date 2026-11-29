@@ -1,291 +1,54 @@
-<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5edda"><meta name="description" content="EAT! EAT! EAT! — Pick your next bite, one card at a time."><title>EAT! EAT! EAT! — What's for dinner?</title>
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#a74134"><title>EAT! EAT! EAT! — What's for dinner?</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;700;900&family=Rye&display=swap');
-:root{--cream:#f5edda;--paper:#fff8e9;--ink:#28231d;--red:#b94335;--green:#4f7254;--blue:#477b91;--yellow:#d5a83f}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;background-image:radial-gradient(#9b8868 .55px,transparent .55px);background-size:7px 7px}button,input{font:inherit}button{cursor:pointer}.topbar{height:72px;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--ink);background:var(--paper)}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;background:var(--red);color:#fff8e9;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:20px Rye;box-shadow:3px 3px 0 var(--ink)}.brand-name{font:clamp(19px,3vw,27px) Rye;letter-spacing:1px}.brand-sub{font:10px 'DM Mono';letter-spacing:2px;margin-top:4px;color:#766b5b}.top-stamp{font:11px 'DM Mono';border:1px solid var(--ink);padding:7px 10px;transform:rotate(2deg);letter-spacing:1px}main{max-width:1600px;margin:auto;padding:22px 26px 28px}.intro{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px;gap:20px}.eyebrow{font:11px 'DM Mono';letter-spacing:2px;color:var(--red);font-weight:bold}h1{font:clamp(28px,4vw,46px) Rye;margin:4px 0 0;line-height:1.08}.intro p{margin:0;color:#716653;font-size:13px;text-align:right;line-height:1.5}.layout{display:grid;grid-template-columns:minmax(0,1fr) 306px;gap:22px;align-items:start}
-.table-wrap{position:relative;min-height:720px;border:8px solid #e7d7b9;outline:2px solid var(--ink);box-shadow:7px 8px 0 var(--ink);overflow:hidden;background-color:#b8493b;background-image:linear-gradient(45deg,#f5e8d1 25%,transparent 25%,transparent 75%,#f5e8d1 75%),linear-gradient(45deg,#f5e8d1 25%,transparent 25%,transparent 75%,#f5e8d1 75%);background-position:0 0,22px 22px;background-size:44px 44px}.table-inner{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,248,225,.16),transparent 72%);pointer-events:none}.table-label{position:absolute;left:20px;top:17px;background:var(--paper);border:1px solid var(--ink);padding:7px 10px;font:10px 'DM Mono';letter-spacing:1px;box-shadow:2px 2px 0 var(--ink);z-index:2}.table-note{position:absolute;right:18px;top:17px;color:#fff6df;font:10px 'DM Mono';text-shadow:1px 1px #54261f;letter-spacing:1px;z-index:2}.cards-area{position:absolute;inset:65px 22px 74px}
-.food-card{position:absolute;width:clamp(105px,12.5%,150px);aspect-ratio:3/4;border:0;background:transparent;padding:0;perspective:1000px;filter:drop-shadow(4px 6px 2px rgba(42,26,16,.35));transition:transform .22s ease,filter .22s ease;z-index:1;touch-action:manipulation}.food-card:hover,.food-card:focus-visible{z-index:20;transform:translateY(-13px) scale(1.09) rotate(0deg)!important;filter:drop-shadow(7px 12px 5px rgba(42,26,16,.35))}.food-card:focus-visible{outline:3px solid white;outline-offset:5px}.card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .68s cubic-bezier(.2,.75,.2,1)}.food-card.flipped .card-inner{transform:rotateY(180deg)}.card-face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid #30271d;border-radius:5px;overflow:hidden}.card-back{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff4dc;padding:9px;text-align:center}.card-back:before{content:"";position:absolute;inset:7px;border:1px solid currentColor;opacity:.65}.card-back:after{content:"";position:absolute;inset:0;background-image:linear-gradient(45deg,rgba(255,255,255,.12) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.12) 75%),linear-gradient(45deg,rgba(255,255,255,.12) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.12) 75%);background-size:18px 18px;background-position:0 0,9px 9px;opacity:.45}.suit-icon{font-size:clamp(27px,3.3vw,42px);z-index:1;text-shadow:2px 2px rgba(0,0,0,.2)}.suit-name{font:clamp(10px,1.1vw,13px) Rye;letter-spacing:1px;margin-top:7px;z-index:1}.suit-small{font:8px 'DM Mono';letter-spacing:2px;margin-top:5px;z-index:1}.card-front{transform:rotateY(180deg);background:#fff5df;color:#30271d;padding:9px;display:flex;flex-direction:column;align-items:center;text-align:center}.card-front:before{content:"";position:absolute;inset:6px;border:1px solid #b6a486}.food-art{font-size:clamp(35px,4.2vw,57px);margin:auto 0 5px;filter:drop-shadow(2px 3px 1px rgba(0,0,0,.13))}.food-type{font:8px 'DM Mono';letter-spacing:1.4px;color:#8c4939}.food-name{font:clamp(12px,1.25vw,16px) Rye;margin:5px 0 8px;line-height:1.15}.food-number{font:8px 'DM Mono';border-top:1px dashed #b9a98d;padding-top:5px;width:85%;margin-top:auto}.red .card-back{background:#b94335}.green .card-back{background:#4f7254}.blue .card-back{background:#477b91}.yellow .card-back{background:#c99a2e}
-.table-bottom{position:absolute;bottom:15px;left:18px;right:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:2}.table-hint{font:10px 'DM Mono';color:#fff5df;text-shadow:1px 1px #54261f}.action-row{display:flex;gap:8px}.retro-btn{border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:9px 13px;font:11px 'DM Mono';letter-spacing:.7px;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}.retro-btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.retro-btn.dark{background:var(--ink);color:var(--paper)}
-.receipt{position:relative;background:var(--paper);padding:24px 19px 30px;box-shadow:4px 6px 0 rgba(43,32,20,.22);border:1px solid #d4c7ae;clip-path:polygon(0 0,100% 0,100% 98.5%,97% 100%,94% 98.5%,91% 100%,88% 98.5%,85% 100%,82% 98.5%,79% 100%,76% 98.5%,73% 100%,70% 98.5%,67% 100%,64% 98.5%,61% 100%,58% 98.5%,55% 100%,52% 98.5%,49% 100%,46% 98.5%,43% 100%,40% 98.5%,37% 100%,34% 98.5%,31% 100%,28% 98.5%,25% 100%,22% 98.5%,19% 100%,16% 98.5%,13% 100%,10% 98.5%,7% 100%,4% 98.5%,0 100%)}.receipt-head{text-align:center;border-bottom:1px dashed #9f927c;padding-bottom:14px}.receipt-logo{font:23px Rye;letter-spacing:1px}.receipt-head p{font:9px 'DM Mono';letter-spacing:1.3px;margin:5px 0 0;color:#756b5b}.receipt-meta{display:flex;justify-content:space-between;font:9px 'DM Mono';margin:12px 0;color:#756b5b}.menu-title{font:12px Rye;margin:16px 0 5px;letter-spacing:1px}.category{margin-top:14px}.category-head{display:flex;justify-content:space-between;border-bottom:1px dashed #b8aa91;padding-bottom:5px}.category-name{font:11px 'DM Mono';font-weight:bold;letter-spacing:.5px}.category-name:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--cat)}.category-count{font:9px 'DM Mono';color:#887d69}.dish-list{list-style:none;padding:5px 0 0;margin:0}.dish-row{display:flex;align-items:center;gap:5px;padding:4px 0;font:11px 'DM Mono'}.dish-label{flex:1;min-width:0;overflow-wrap:anywhere}.mini-action{border:0;background:transparent;color:#887d69;padding:2px 4px;font-size:12px}.mini-action:hover{color:var(--red)}.add-dish{width:100%;border:1px dashed #b9aa91;background:transparent;color:#716653;padding:6px;margin-top:6px;font:10px 'DM Mono'}.add-dish:hover{background:#f1e7d4}.receipt-total{border-top:1px dashed #9f927c;margin-top:18px;padding-top:11px;font:10px 'DM Mono';display:flex;justify-content:space-between}.receipt-footer{text-align:center;font:9px 'DM Mono';letter-spacing:1px;margin-top:17px;color:#766b5b;line-height:1.7}.receipt-actions{display:flex;gap:7px;margin-top:14px}.receipt-actions button{flex:1;font-size:9px;padding:8px 5px}
-.result-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--paper);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:12px 18px;z-index:50;text-align:center;transition:.25s;min-width:220px}.result-toast.show{opacity:1;transform:translate(-50%,0)}.result-toast small{display:block;font:9px 'DM Mono';color:var(--red);letter-spacing:1.5px}.result-toast strong{display:block;font:19px Rye;margin-top:4px}.modal-backdrop{position:fixed;inset:0;background:rgba(31,25,19,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:60}.modal-backdrop.open{display:flex}.modal{width:min(100%,390px);background:var(--paper);border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:22px}.modal h2{font:22px Rye;margin:0 0 6px}.modal p{font:11px 'DM Mono';color:#766b5b;margin:0 0 15px}.modal input{width:100%;border:1px solid #b7a98e;background:#fffdf6;padding:11px;margin-bottom:13px;outline:none}.modal input:focus{border:2px solid var(--red)}.modal-actions{display:flex;gap:9px;justify-content:flex-end}.footer-note{text-align:center;font:9px 'DM Mono';letter-spacing:1px;color:#82745f;margin:22px 0 0}
-@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr) 270px;gap:15px}.table-wrap{min-height:650px}.food-card{width:13.5%}}
-@media(max-width:680px){.topbar{height:62px;padding:9px 14px}.top-stamp{font-size:9px;padding:6px}.brand-mark{width:36px;height:36px}.brand-name{font-size:20px}main{padding:17px 12px 24px}.intro{align-items:start;flex-direction:column;gap:6px}.intro p{text-align:left}.layout{grid-template-columns:1fr;gap:18px}.table-wrap{min-height:660px;border-width:6px}.cards-area{inset:62px 8px 70px}.food-card{width:21%}.table-label{left:10px;top:10px}.table-note{right:10px;top:13px;font-size:8px}.table-bottom{left:10px;right:10px;bottom:10px}.table-hint{font-size:8px;max-width:120px;line-height:1.4}.retro-btn{padding:8px 9px;font-size:9px}.receipt{max-width:440px;width:100%;margin:0 auto;padding:22px 20px 30px}.receipt-actions button{font-size:10px}.footer-note{margin-top:18px}}@media(max-width:380px){.food-card{width:22%}.table-wrap{min-height:600px}.table-hint{display:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
-
-/* Reference-card art direction: vintage illustrated diner menu */
-.card-face{border:0;border-radius:20px;overflow:hidden}
-.card-back{border:7px solid #f2d9a6;border-radius:20px;box-shadow:inset 0 0 0 2px rgba(69,48,28,.55)}
-.card-back:before{inset:7px;border:1px solid rgba(255,244,211,.75);border-radius:10px}
-.card-front{background:var(--card-color);color:#fff0c9;border:7px solid #f1d7a2;border-radius:20px;padding:9px 8px 8px;justify-content:flex-start;box-shadow:inset 0 0 0 1px rgba(76,49,25,.5);isolation:isolate}
-.card-front:before{inset:6px;border:1px solid rgba(255,235,184,.62);border-radius:11px;z-index:-1}
-.card-front:after{content:"";position:absolute;inset:12px 10px 12px;background:repeating-conic-gradient(from -2deg at 50% 52%,rgba(255,226,157,.78) 0deg 0.65deg,transparent .75deg 9deg);mask-image:radial-gradient(ellipse at center,transparent 0 17%,#000 18% 65%,transparent 78%);opacity:.9;z-index:-1;pointer-events:none}
-.food-card.red{--card-color:#bd4c37}.food-card.green{--card-color:#65794f}.food-card.blue{--card-color:#477b89}.food-card.yellow{--card-color:#d39c32}
-.front-title{display:block;width:100%;min-height:22px;font:clamp(9px,1.05vw,14px) 'DM Sans',sans-serif;font-weight:900;letter-spacing:.25px;line-height:1.05;text-align:center;color:#fff0c9;z-index:1;overflow-wrap:anywhere}
-.food-art{display:grid;place-items:center;flex:1;width:100%;font-size:clamp(38px,4.5vw,64px);line-height:1;filter:sepia(.18) saturate(.88) drop-shadow(2px 3px 0 rgba(66,43,22,.25));z-index:1;margin:0}
-.front-chinese{display:block;width:100%;font:clamp(11px,1.15vw,16px) 'DM Sans',sans-serif;font-weight:900;line-height:1.1;text-align:center;color:#fff0c9;z-index:1;margin:2px 0 3px}
-.food-type{font:7px 'DM Mono',monospace;letter-spacing:.5px;text-align:center;color:#fff0c9;z-index:1;line-height:1.1}
-.food-number{display:none}
-.food-card{filter:drop-shadow(3px 5px 2px rgba(42,26,16,.34));}
-.food-card:hover,.food-card:focus-visible{transform:translateY(-15px) scale(1.1) rotate(0deg)!important;filter:drop-shadow(8px 12px 5px rgba(42,26,16,.4))}
-.food-card.flipped{z-index:25!important}
-.cards-area{inset:72px 10px 72px}
-@media(max-width:680px){.cards-area{inset:65px 4px 68px}.front-title{font-size:clamp(7px,2.1vw,10px)}.front-chinese{font-size:clamp(9px,2.5vw,12px)}.food-type{font-size:6px}.food-art{font-size:clamp(31px,8vw,43px)}.card-front{border-width:5px;padding:7px 4px}.card-back{border-width:5px}}
-
-
-/* Hand-inked vintage food illustration treatment */
-.food-art{width:100%;height:52%;flex:none;display:grid;place-items:center;margin:5px 0 3px;filter:drop-shadow(1px 2px 0 rgba(65,43,24,.22))}
-.food-art svg{width:100%;height:100%;overflow:visible}
-.food-art svg .ink{stroke:#59432b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.food-art svg .fine{stroke:#80603a;stroke-width:1.7;stroke-linecap:round;fill:none}
-.food-art svg .cream{fill:#f7e8c4}.food-art svg .gold{fill:#d9a447}.food-art svg .greenfill{fill:#74834e}.food-art svg .redfill{fill:#b94e3b}.food-art svg .brown{fill:#8c5b36}.food-art svg .light{fill:#f0cf82}
-.food-art svg .grain{stroke:#f8e6b8;stroke-width:2;stroke-linecap:round;fill:none}
-.serving-plate{position:absolute;left:50%;top:52%;width:clamp(190px,28%,290px);aspect-ratio:1.18;transform:translate(-50%,-50%);z-index:1;pointer-events:none;display:grid;place-items:center;filter:drop-shadow(0 12px 8px rgba(52,34,20,.28))}
-.plate-rim{width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,#fffef6,#ded8c9 55%,#fffdf4 72%);padding:8px;box-shadow:inset 0 3px 5px rgba(255,255,255,.9),inset 0 -5px 8px rgba(95,76,54,.18),0 3px 0 rgba(82,54,31,.28)}
-.plate-inner{height:100%;width:100%;border-radius:50%;background:radial-gradient(ellipse at 35% 28%,#fff 0,#fffdf5 48%,#eee8d9 100%);border:2px solid #d4cbb9;box-shadow:inset 0 0 0 5px #f8f5ec,inset 0 0 0 7px #d9d0bd;display:grid;place-items:center}
-.plate-center-mark{text-align:center;color:#b9ad98;font:17px Rye;letter-spacing:2px;opacity:.7}
-.plate-center-mark small{font:6px 'DM Mono';letter-spacing:1px}
-.plate-empty{position:absolute;text-align:center;color:#9c907b;font:9px 'DM Mono';letter-spacing:1.5px;line-height:1.7}
-.plate-count{position:absolute;bottom:12%;right:6%;background:#fff9e9;border:1px solid #b9aa91;padding:4px 7px;color:#554633;font:8px 'DM Mono';box-shadow:2px 2px 0 rgba(45,32,20,.2)}
-.food-card{transition:left .65s cubic-bezier(.2,.8,.2,1),top .65s cubic-bezier(.2,.8,.2,1),transform .65s cubic-bezier(.2,.8,.2,1),filter .22s ease}
-.food-card.on-plate{filter:drop-shadow(2px 4px 3px rgba(45,31,18,.32))}
-.food-card.on-plate:hover{transform:scale(.72) rotate(0deg)!important}
-@media(max-width:680px){.serving-plate{width:clamp(150px,48%,230px);top:51%}.plate-center-mark{font-size:13px}.plate-center-mark small{font-size:5px}.plate-empty{font-size:7px}.plate-count{font-size:7px}.food-art{height:48%;margin:3px 0}.food-art svg .ink{stroke-width:3.6}}
-
-
-/* No plate: reserve a clear corner for neatly selected cards */
-.serving-plate{display:none!important}
-.selected-tray{position:absolute;left:1%;top:1%;width:43%;height:59%;z-index:30;pointer-events:none}
-.selected-tray:before{content:"";position:absolute;inset:0;border:1px dashed rgba(255,244,216,.5);border-radius:5px;opacity:0;transition:opacity .2s}
-.selected-tray.has-picks:before{opacity:1}
-.tray-label{position:absolute;left:2%;top:0;color:#fff1d5;font:9px 'DM Mono',monospace;letter-spacing:1.3px;text-shadow:1px 1px #633226;opacity:.9}
-.selected-card{pointer-events:auto;filter:drop-shadow(2px 3px 2px rgba(35,24,16,.3))}
-.selected-card:hover{transform:scale(1.04)!important;z-index:90!important}
-.food-card{transition:left .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1),filter .22s ease}
-.cards-area>.food-card:not(.selected-card){z-index:2}
-@media(max-width:680px){
- .selected-tray{left:1%;top:1%;width:43%;height:59%}
- .tray-label{font-size:7px;letter-spacing:.8px}
- .selected-tray .food-card{width:21%!important}
- .selected-card .front-title{font-size:6px}
- .selected-card .front-chinese{font-size:8px}
- .selected-card .food-type{font-size:5px}
- .selected-card .food-art{height:45%}
-}
-
-
-.layout{display:block}.table-wrap{min-height:900px;overflow:hidden}.cards-area{inset:72px 310px 92px 18px}
-.table-bottom{z-index:220;left:auto;right:18px;bottom:16px;justify-content:flex-end;pointer-events:none}.table-bottom>*{pointer-events:auto}.table-hint{display:none}
-.action-row{background:rgba(245,237,218,.9);padding:6px;border:1px solid rgba(40,35,29,.65);box-shadow:3px 3px 0 rgba(40,35,29,.35)}
-.tabletop-receipt{position:absolute;z-index:30;right:24px;top:70px;bottom:78px;width:260px;overflow-y:auto;clip-path:none;border:1px solid #d4c7ae}
-.card-back{background-image:none!important}.card-back:after{display:none!important}.card-back:before{inset:9px;border:1px solid rgba(255,244,220,.55);opacity:.75}.suit-icon{display:none!important}
-.suit-name{font:clamp(13px,1.25vw,17px) Rye;letter-spacing:1.1px;max-width:90%;line-height:1.15}.suit-small{font:9px 'DM Mono';letter-spacing:1.8px;line-height:1.6;margin-top:9px}
-.food-card{transition:left .58s cubic-bezier(.2,.8,.2,1),top .58s cubic-bezier(.2,.8,.2,1),width .58s cubic-bezier(.2,.8,.2,1),transform .28s ease,filter .22s ease;transform-origin:center}
-.food-card:hover,.food-card:focus-visible{z-index:190!important;transform:translateY(-12px) scale(1.16) rotate(0deg)!important;filter:drop-shadow(9px 13px 6px rgba(42,26,16,.48))}
-.food-card.showcasing{z-index:200!important;pointer-events:none;filter:drop-shadow(12px 18px 8px rgba(30,20,12,.5))}.food-card.selected-card{z-index:100!important;filter:drop-shadow(3px 5px 3px rgba(30,20,12,.35))}
-.selected-tray{position:absolute;left:0;top:0;width:48%;height:62%;z-index:110;pointer-events:none}.tray-label{position:absolute;left:1%;top:0;color:#fff0d1;font:9px 'DM Mono';letter-spacing:1.5px;text-shadow:1px 1px #5b2b20}.selected-tray .selected-card{pointer-events:auto}
-@media(max-width:900px){.table-wrap{min-height:1000px}.cards-area{right:285px}.tabletop-receipt{width:240px;right:18px}}
-@media(max-width:680px){.table-wrap{min-height:1420px}.cards-area{inset:62px 8px 650px 8px}.tabletop-receipt{top:auto;left:12px;right:12px;bottom:74px;width:auto;height:550px;max-height:none;padding:17px 16px 25px}.table-bottom{right:10px;bottom:10px;left:10px;justify-content:flex-end}.action-row{gap:6px}.retro-btn{padding:8px 9px;font-size:9px}.selected-tray{width:58%;height:65%}.suit-name{font-size:11px}.suit-small{font-size:7px}}
-
-
-/* Exact artwork crops from the user's 4x4 reference sheet */
-.food-card{aspect-ratio:1.2/1}
-.card-front{padding:0!important;background:transparent!important;border:0!important;border-radius:8px!important}
-.card-front:before{display:none!important}
-.reference-art{position:absolute;inset:0;display:block;background-image:url('food-card-reference.png');background-size:458% 411%;background-repeat:no-repeat;border-radius:8px}
-
-
-/* FINAL TABLE SPLIT: left half is the card game, right half is the receipt */
-.layout{display:block!important}
-.table-wrap{min-height:780px!important;position:relative}
-.cards-area{left:14px!important;right:50%!important;top:66px!important;bottom:82px!important;overflow:visible!important}
-.tabletop-receipt{position:absolute!important;left:50%!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;max-width:none!important;height:auto!important;margin:0!important;overflow-y:auto!important;z-index:35!important;padding:26px 20px 24px!important;background:#fff8e9!important;border-left:3px dashed #bfae8e!important;box-shadow:-5px 0 0 rgba(67,43,29,.12)!important}
-.tabletop-receipt:before{content:"";position:absolute;left:9px;top:0;bottom:0;border-left:1px dashed rgba(145,113,78,.38);pointer-events:none}
-.tabletop-receipt .receipt-head,.tabletop-receipt .receipt-meta,.tabletop-receipt .menu-title,#menuSections,.tabletop-receipt .receipt-total,.tabletop-receipt .receipt-footer,.tabletop-receipt .receipt-actions{position:relative;z-index:1}
-.tabletop-receipt .receipt-logo{font-size:clamp(17px,2vw,25px)!important}
-.tabletop-receipt .receipt-head p{margin:5px 0!important}
-.tabletop-receipt #menuSections{padding-bottom:12px}
-.table-bottom{left:14px!important;right:auto!important;bottom:12px!important;width:calc(50% - 28px)!important;justify-content:center!important;z-index:240!important;pointer-events:none}
-.table-bottom>*{pointer-events:auto}
-.action-row{display:flex;gap:8px;justify-content:center;background:rgba(255,248,233,.94);padding:6px 8px;border:1px solid #342b23;box-shadow:3px 3px 0 rgba(40,30,20,.28)}
-.table-hint{display:none!important}
-.food-card{aspect-ratio:3 / 4!important;width:clamp(72px,19%,126px)!important;height:auto!important}
-.card-inner,.card-face,.reference-art{aspect-ratio:3 / 4}
-.card-front{overflow:hidden!important}
-.reference-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background-image:url('food-card-reference.png')!important;background-size:458% 411%!important;background-repeat:no-repeat!important;border-radius:12px!important;background-origin:border-box}
-.selected-tray{left:0!important;top:0!important;width:100%!important;height:58%!important;z-index:110!important;pointer-events:none}
-.selected-tray .selected-card{pointer-events:auto}
-.selected-card{width:22%!important;aspect-ratio:3/4!important}
-.food-card.showcasing{width:32%!important;aspect-ratio:3/4!important}
-@media(max-width:900px){
- .table-wrap{min-height:900px!important}
- .tabletop-receipt{padding:20px 13px 20px!important}
- .cards-area{left:8px!important;right:50%!important}
- .food-card{width:22%!important}
-}
-@media(max-width:680px){
- .table-wrap{min-height:1280px!important}
- .cards-area{left:8px!important;right:8px!important;top:62px!important;bottom:610px!important}
- .tabletop-receipt{left:0!important;right:0!important;top:auto!important;bottom:72px!important;height:520px!important;padding:20px 18px!important;border-left:0!important;border-top:3px dashed #bfae8e!important}
- .tabletop-receipt:before{display:none}
- .table-bottom{left:8px!important;right:8px!important;bottom:10px!important;width:auto!important}
- .selected-tray{width:100%!important;height:48%!important}
- .food-card{width:21%!important}
- .selected-card{width:22%!important}
-}
-
-
-/* Refined desktop proportions: 75% card table / 25% receipt */
-@media(min-width:681px){
- .cards-area{left:14px!important;right:25%!important}
- .tabletop-receipt{left:75%!important;right:0!important;padding:22px 12px 20px!important}
- .tabletop-receipt:before{left:6px!important}
- .tabletop-receipt .receipt-logo{font-size:clamp(14px,1.5vw,21px)!important}
- .tabletop-receipt .receipt-head p{font-size:10px!important}
- .table-bottom{left:14px!important;width:calc(75% - 28px)!important}
- .selected-tray{width:100%!important}
-}
-@media(min-width:681px) and (max-width:900px){
- .tabletop-receipt{padding:18px 8px!important}
- .tabletop-receipt .receipt-logo{font-size:14px!important}
- .tabletop-receipt .receipt-head p{font-size:9px!important}
-}
-
-
-/* Structural fix: the receipt is a sibling of the table, not an overlay inside it */
-.layout{display:grid!important;grid-template-columns:minmax(0,3fr) minmax(260px,1fr)!important;gap:14px!important;align-items:stretch!important}
-.table-wrap{grid-column:1;min-width:0;min-height:720px!important}
-.tabletop-receipt{grid-column:2;position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:auto!important;max-width:none!important;height:auto!important;min-width:0!important;min-height:720px!important;max-height:720px!important;margin:0!important;overflow-y:auto!important;box-sizing:border-box!important;padding:22px 13px 20px!important;z-index:2!important;clip-path:none!important;border:1px solid #d4c7ae!important;box-shadow:3px 4px 0 rgba(40,30,20,.18)!important;background:#fff8e9!important}
-.tabletop-receipt:before{display:none!important}
-.cards-area{inset:65px 22px 74px 22px!important}
-.table-bottom{left:14px!important;right:14px!important;bottom:16px!important;width:auto!important;justify-content:center!important}
-.selected-tray{left:0!important;top:0!important;width:100%!important}
-.food-card,.selected-card,.food-card.showcasing{aspect-ratio:3 / 4!important}
-@media(min-width:681px) and (max-width:1050px){
- .layout{grid-template-columns:minmax(0,3fr) minmax(230px,1fr)!important;gap:10px!important}
- .tabletop-receipt{padding:18px 9px!important}
-}
-@media(max-width:680px){
- .layout{display:flex!important;flex-direction:column!important;gap:14px!important}
- .table-wrap{width:100%!important;min-height:720px!important}
- .cards-area{inset:65px 10px 74px 10px!important}
- .tabletop-receipt{width:100%!important;min-height:0!important;max-height:560px!important;height:560px!important}
- .table-bottom{left:8px!important;right:8px!important;bottom:12px!important;width:auto!important}
-}
-
-
-/* Selected cards live in a dedicated vertical lane on the table's right edge.
-   Unrevealed cards stay clustered to the left and are never covered. */
-.cards-area{overflow:visible!important}
-.selected-tray{position:absolute!important;left:auto!important;right:1.5%!important;top:8%!important;bottom:12%!important;width:22%!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:9px!important;padding:25px 2px 8px!important;box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;z-index:120!important;pointer-events:auto!important;scrollbar-width:thin;scrollbar-color:rgba(255,240,210,.65) transparent}
-.selected-tray:before{display:none!important}
-.tray-label{position:absolute!important;left:0!important;right:0!important;top:3px!important;text-align:center!important;font-size:clamp(7px,.65vw,9px)!important;letter-spacing:.7px!important;white-space:nowrap!important}
-.selected-tray .selected-card{position:relative!important;left:auto!important;top:auto!important;width:86%!important;height:auto!important;aspect-ratio:3 / 4!important;flex:0 0 auto!important;margin:0 auto!important;transform:rotate(0deg)!important;z-index:1!important;pointer-events:auto!important}
-.selected-tray .selected-card:hover{transform:scale(1.025)!important;z-index:2!important}
-.cards-area>.food-card:not(.selected-card){max-width:68%!important}
-@media(max-width:680px){
- .selected-tray{right:1%!important;top:8%!important;bottom:12%!important;width:23%!important;padding-top:22px!important;gap:7px!important}
- .selected-tray .selected-card{width:90%!important}
- .tray-label{font-size:6px!important;letter-spacing:.2px!important}
-}
-
-</style></head><body>
-<header class="topbar"><div class="brand"><div class="brand-mark">E!</div><div><div class="brand-name">EAT! EAT! EAT!</div><div class="brand-sub">A LITTLE GAME FOR BIG APPETITES</div></div></div><div class="top-stamp">EST. 1955 · OPEN ALL DAY</div></header>
-<main><section class="intro"><div><div class="eyebrow">TODAY'S SPECIAL / NO. 016</div><h1>What's on the menu?</h1></div><p>Feeling hungry but can't decide?<br>Pick a card. Let the table decide.</p></section>
-<div class="layout"><section class="table-wrap" aria-label="抽卡桌面"><div class="table-inner"></div><div class="table-label">★ THE LUCKY TABLE ★</div><div class="table-note">PICK ONE · TRUST YOUR GUT</div><div class="cards-area" id="cardsArea"></div><div class="table-bottom"><div class="table-hint">HOVER TO TAKE A PEEK<br>CLICK TO REVEAL YOUR BITE</div><div class="action-row"><button class="retro-btn" id="shuffleBtn">↻ SHUFFLE</button><button class="retro-btn dark" id="resetDrawBtn">RESET CARDS</button></div></div></section><aside class="receipt tabletop-receipt" aria-label="菜单编辑小票"><div class="receipt-head"><div class="receipt-logo">EAT! EAT! EAT!</div><p>GOOD FOOD · GOOD MOOD</p><p>----------------------------</p><p>YOUR PERSONAL MENU</p></div><div class="receipt-meta"><span>TABLE NO. 016</span><span id="dateLabel"></span></div><div class="menu-title">✦ TODAY'S PICKING LIST</div><div id="menuSections"></div><div class="receipt-total"><span>MENU ITEMS</span><strong id="totalItems">16</strong></div><div class="receipt-footer">THANK YOU, COME AGAIN!<br>✦ MADE WITH A LITTLE HUNGER ✦</div><div class="receipt-actions"><button class="retro-btn" id="restoreBtn">RESTORE MENU</button><button class="retro-btn dark" id="shuffleReceiptBtn">SHUFFLE</button></div></aside></div>
-<div class="footer-note">EAT WELL · LAUGH OFTEN · PICK A CARD &nbsp; ♥ &nbsp; EAT! EAT! EAT!</div></main>
-<div class="result-toast" id="resultToast" role="status" aria-live="polite"><small>TONIGHT'S LUCKY PICK</small><strong id="resultName"></strong></div>
-<div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><form class="modal" id="editForm"><h2 id="modalTitle">Add a little something</h2><p id="modalDescription">WRITE IT DOWN, WE'LL SAVE IT.</p><input id="dishInput" maxlength="36" autocomplete="off" placeholder="例如：奶油蘑菇意面" required><div class="modal-actions"><button type="button" class="retro-btn" id="cancelEdit">CANCEL</button><button type="submit" class="retro-btn dark">SAVE ITEM</button></div></form></div>
+:root{--cream:#f8edcf;--paper:#fff8e5;--ink:#392a22;--red:#af4735;--green:#59734f;--blue:#45798a;--yellow:#b98929}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:"DM Sans",Arial,sans-serif;background-color:#b34b3d;background-image:repeating-conic-gradient(#f0e1c3 0% 25%,#b34b3d 0% 50%);background-size:72px 72px}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #192b37;outline-offset:3px}h1,h2,p{margin:0}header{padding:22px clamp(16px,4vw,56px);background:var(--paper);border-bottom:3px solid var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font:clamp(24px,4vw,50px) Rye,Georgia,serif;color:var(--red);letter-spacing:-1px;text-shadow:2px 2px #e5c69c}.tag{font:10px "DM Mono",monospace;letter-spacing:1.2px}.stamp{border:2px solid var(--red);color:var(--red);padding:8px;text-align:center;transform:rotate(3deg);font:11px "DM Mono",monospace}
+main{max-width:1680px;margin:auto;padding:clamp(18px,3vw,48px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}.game{min-width:0}.game-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.sign{background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:13px 18px;transform:rotate(-1deg)}.sign h2{font:clamp(18px,2.5vw,34px) Rye,Georgia,serif}.sign p{font-size:12px;margin-top:5px}.controls{display:flex;gap:8px;flex-wrap:wrap}.retro{background:var(--paper);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:9px 12px;font:11px "DM Mono",monospace;letter-spacing:.4px}.retro:hover{background:#ffe9ae}.dark{background:var(--ink);color:var(--paper)}.dark:hover{background:#6e3b2c}
+.play{display:grid;grid-template-columns:minmax(76px,19%) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:start}.picks{min-width:0;padding:10px 6px 16px;background:#f8edcfeb;border:2px dashed #8c5a41;border-radius:5px;box-shadow:2px 3px 0 #6d352744}.picks h2{text-align:center;font:clamp(9px,1.25vw,15px) Rye,Georgia,serif;color:var(--red)}.picks p{text-align:center;font:10px "DM Mono",monospace;margin:8px 0;color:#664c3a}.picked-list{display:flex;flex-direction:column;align-items:center;gap:12px}.picked-list .card{width:100%;max-width:150px;transform:none;cursor:default;pointer-events:none}
+.deck{min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 2px;padding:14px 10px 20px;isolation:isolate;align-items:start}.slot{min-width:0;aspect-ratio:3/4;display:grid;place-items:center;position:relative}.card{position:relative;display:block;width:105%;aspect-ratio:3/4;border:0;padding:0;background:none;perspective:800px;transform:translate(var(--x,0),var(--y,0)) rotate(var(--tilt,0deg));filter:drop-shadow(2px 5px 2px #3a211b80);transition:transform .25s ease,filter .25s ease;z-index:1;touch-action:manipulation}.slot:hover,.slot:focus-within{z-index:3}.slot .card:not(.revealing):focus-visible{transform:scale(1.10);z-index:4}@media(hover:hover){.slot .card:not(.revealing):hover{transform:translateY(-7px) scale(1.12) rotate(0);filter:drop-shadow(4px 9px 4px #32170f8c);z-index:4}}.slot:has(.revealing){z-index:5}.slot .card.revealing{transform:scale(1.04);pointer-events:none}.card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .52s cubic-bezier(.2,.75,.25,1)}.flipped .card-inner{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:8%;overflow:hidden;box-shadow:inset 0 0 0 1px #5c382f}.back{background:var(--suit);border:clamp(4px,.65vw,9px) solid #f3dca8;color:#fff1c9;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:7%;padding:5%}.back:before{content:"";position:absolute;inset:5%;border:1px solid currentColor;border-radius:5%;opacity:.7;pointer-events:none}.back .star{font-size:clamp(13px,2.4vw,32px);line-height:1}.back strong{font:clamp(9px,1.35vw,19px) Rye,Georgia,serif;line-height:1.15}.back small{font:clamp(7px,.8vw,10px) "DM Mono",monospace;letter-spacing:.4px}.front{background:#f3dca8;transform:rotateY(180deg);display:flex;align-items:center;justify-content:center}.front canvas{width:100%;height:100%;display:block}.custom-art{background:var(--suit);color:var(--cream);position:absolute;inset:5%;border:1px solid #f3dca8;border-radius:5%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6%;gap:8%;text-align:center;overflow-wrap:anywhere}.custom-art strong{font-size:clamp(10px,1.6vw,20px);line-height:1.3}.custom-art small{font:9px "DM Mono",monospace}.picked-name{font:10px "DM Sans",sans-serif;text-align:center;overflow-wrap:anywhere;color:#5c382f;margin:4px 0 0}.picked-item{width:100%;display:flex;flex-direction:column;align-items:center;animation:arrive .35s ease both}@keyframes arrive{from{opacity:.4;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.receipt{position:relative;min-width:0;background:var(--paper);box-shadow:4px 6px 6px #50271d66;padding:22px 18px 30px;font-family:"DM Mono",monospace;font-size:11px;border-top:4px solid #e0d1af}.receipt:after{content:"";position:absolute;top:100%;left:0;width:100%;height:8px;background:linear-gradient(135deg,var(--paper) 25%,transparent 25%) 0 0/16px 16px,linear-gradient(225deg,var(--paper) 25%,transparent 25%) 0 0/16px 16px;pointer-events:none}.receipt-head{text-align:center;border-bottom:1px dashed #927b60;padding-bottom:14px}.receipt-head h2{font:clamp(16px,2vw,25px) Rye,Georgia,serif;color:var(--red)}.receipt-head p{font-size:9px;margin-top:6px}.receipt-meta,.category-head,.receipt-total{display:flex;justify-content:space-between;gap:5px}.receipt-meta{margin:14px 0;color:#79664f;font-size:9px}.category{margin:18px 0}.category-head{border-bottom:1px dashed #b5a78a;padding-bottom:6px;font-weight:bold}.category-head span:first-child:before{content:"";display:inline-block;width:8px;height:8px;background:var(--suit);border-radius:50%;margin-right:6px}.dish-row{display:flex;align-items:center;gap:4px;padding:4px 0}.dish-name{flex:1;min-width:0;overflow-wrap:anywhere;font-family:"DM Sans",sans-serif}.mini{background:none;border:0;padding:5px;min-width:24px;font-size:15px}.mini:hover{color:var(--red)}.add{width:100%;padding:7px;margin-top:4px;background:none;border:1px dashed #aa9271;font-size:10px}.add:hover{background:#f3e5c7}.receipt-total{border-top:1px dashed #927b60;padding-top:12px}.receipt-footer{text-align:center;font-size:9px;line-height:1.7;margin-top:16px}.receipt .controls{margin:14px 0;justify-content:center}
+dialog{width:min(400px,calc(100% - 32px));background:var(--paper);border:2px solid var(--ink);box-shadow:5px 5px var(--ink);padding:22px}dialog::backdrop{background:#35251cb0}dialog h2{font:21px Rye,Georgia,serif;margin-bottom:12px}dialog input{width:100%;padding:11px;border:1px solid #907e62;margin:12px 0}dialog .controls{justify-content:flex-end}
+@media(max-width:1050px){main{grid-template-columns:minmax(0, 1fr) minmax(220px,26%);gap:22px;padding:24px}.play{gap:16px}.deck{padding:12px 8px}.receipt{padding:18px 12px 25px}}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:17px;gap:30px}.play{grid-template-columns:minmax(64px,22%) minmax(0,1fr);gap:12px}.deck{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 2px;padding:10px 5px}.back strong{font-size:clamp(9px,2.2vw,16px)}.back small{font-size:8px}.receipt{width:100%;max-width:440px;justify-self:center;padding:22px}.stamp{font-size:9px}.picked-name{font-size:9px}}
+@media(max-width:440px){.deck{grid-template-columns:repeat(2,minmax(0,1fr))}.back strong{font-size:12px}.sign{padding:9px 10px}.play{gap:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style></head>
+<body><header><div><h1>EAT! EAT! EAT!</h1><p class="tag">A LITTLE GAME FOR BIG APPETITES</p></div><div class="stamp">EST. 1955<br>OPEN ALL DAY</div></header>
+<main><section class="game" aria-label="抽卡桌面"><div class="game-head"><div class="sign"><h2>What's on the menu?</h2><p>翻开一张卡，让今天的美味来决定。</p></div><div class="controls"><button class="retro" id="shuffle">↻ SHUFFLE</button><button class="retro dark" id="reset">RESET CARDS</button></div></div>
+<div class="play"><aside class="picks" aria-label="已抽卡牌"><h2>YOUR PICKS</h2><p id="pickStatus" role="status" aria-live="polite">0 / 16</p><div class="picked-list" id="picks"></div></aside><div class="deck" id="deck" aria-label="未抽卡牌"></div></div></section>
+<aside class="receipt" aria-label="菜单小票"><div class="receipt-head"><h2>EAT! EAT! EAT!</h2><p>GOOD FOOD · GOOD MOOD</p><p>YOUR PERSONAL MENU</p></div><div class="receipt-meta"><span>TABLE NO. 016</span><span id="date"></span></div><div id="menu"></div><div class="receipt-total"><span>MENU ITEMS</span><strong id="total"></strong></div><div class="controls"><button class="retro" id="restore">RESTORE MENU</button></div><p class="receipt-footer">THANK YOU, COME AGAIN!<br>✦ MADE WITH A LITTLE HUNGER ✦</p></aside></main>
+<dialog id="editor"><form id="form"><h2 id="editTitle">Edit dish</h2><label for="name">菜品名称</label><input id="name" maxlength="36" required autocomplete="off"><div class="controls"><button type="button" class="retro" id="cancel">CANCEL</button><button class="retro dark" type="submit">SAVE</button></div></form></dialog>
 <script>
 const CATEGORIES=[
 {id:'vegetables',name:'VEGETABLE FOOD',zh:'素菜',color:'red',icon:'🥗',art:['🥗','🍕','🍚','🍝'],english:['SALAD','PIZZA','MUSHROOM RISOTTO','PESTO PASTA'],defaults:['蔬菜沙拉','番茄芝士披萨','奶油蘑菇烩饭','青酱意面']},
 {id:'meat',name:'MEAT FOOD',zh:'荤菜',color:'green',icon:'🥩',art:['🥩','🍗','🍔','🍱'],english:['STEAK','FRIED CHICKEN','CHEESE BURGER','CHAR SIU RICE'],defaults:['香煎牛排','香酥炸鸡','芝士牛肉汉堡','秘制叉烧饭']},
 {id:'drinks',name:'DRINK',zh:'饮品',color:'blue',icon:'🥤',art:['🍋','🥤','🍊','🧋'],english:['LEMON TEA','STRAWBERRY MILKSHAKE','ORANGE JUICE','ICED AMERICANO'],defaults:['冰柠檬茶','草莓奶昔','鲜榨橙汁','冰美式']},
 {id:'desserts',name:'DESSERT',zh:'甜点',color:'yellow',icon:'🍰',art:['🍰','🍩','🍦','🧇'],english:['STRAWBERRY CAKE','DONUT','ICE CREAM','STRAWBERRY WAFFLE'],defaults:['草莓奶油蛋糕','糖霜甜甜圈','香草冰淇淋','草莓华夫饼']}];
-const STORAGE_KEY='eat-eat-eat-menu-v1';const cloneDefaults=()=>Object.fromEntries(CATEGORIES.map(c=>[c.id,[...c.defaults]]));
-let menu=loadMenu(),cards=[],editing=null,toastTimer;
-function loadMenu(){try{const s=JSON.parse(localStorage.getItem(STORAGE_KEY));if(s&&CATEGORIES.every(c=>Array.isArray(s[c.id])&&s[c.id].length))return s}catch(e){}return cloneDefaults()}
-function saveMenu(){localStorage.setItem(STORAGE_KEY,JSON.stringify(menu))}
-function shuffleArray(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
-function foodIllustration(name){
- const base='<svg viewBox="0 0 180 130" role="img" aria-label="'+name+'" xmlns="http://www.w3.org/2000/svg"><g class="ink">';
- const end='</g></svg>';
- const art={
- 'SALAD':'<path class="cream" d="M30 65 Q90 126 150 65 Q140 112 90 119 Q40 112 30 65Z"/><path class="fine" d="M35 68 Q90 112 145 68"/><path class="greenfill" d="M48 61 Q25 30 58 34 Q67 18 84 45 Q101 14 116 42 Q148 29 135 62 Q115 78 48 61Z"/><path class="redfill" d="M58 62 Q53 43 72 43 Q87 49 77 65Z M103 61 Q99 42 118 44 Q133 54 119 67Z"/><path class="light" d="M82 59 Q76 43 91 39 Q104 44 97 61Z"/><path class="grain" d="M50 76l9 6m20-4 8 5m19-8 8 4"/>',
- 'PIZZA':'<path class="gold" d="M32 94 L86 17 Q93 12 98 21 L151 98 Q154 107 143 108 L39 105 Q27 103 32 94Z"/><path class="cream" d="M39 94 L88 28 Q92 23 96 30 L143 98Z"/><path class="redfill" d="M76 63a11 9 0 1 0 22 0a11 9 0 1 0-22 0 M111 79a10 8 0 1 0 20 0a10 8 0 1 0-20 0 M57 88a8 7 0 1 0 16 0a8 7 0 1 0-16 0Z"/><path class="fine" d="M44 96l96 5"/>',
- 'MUSHROOM RISOTTO':'<ellipse class="cream" cx="90" cy="78" rx="62" ry="31"/><path class="gold" d="M33 76 Q90 119 147 76 Q140 113 90 117 Q40 111 33 76Z"/><path class="light" d="M45 73 Q85 45 136 73 Q112 99 63 91Z"/><path class="brown" d="M64 64q-7-17 8-18q17 1 12 18z M99 61q-5-15 9-17q15 4 8 18z M86 76q-3-12 8-13q12 3 8 14z"/><path class="fine" d="M58 82l6 3m17-7 6 4m28-8 7 3"/>',
- 'PESTO PASTA':'<path class="gold" d="M47 78 Q31 51 61 42 Q91 24 121 45 Q151 59 131 83 Q91 105 47 78Z"/><path class="fine" d="M53 66q28-33 69 0q-38 34-68 0 M59 72q29-25 57 0q-28 25-57 0 M69 55q19 24 41 3 M74 45q-2 20 23 30 M102 44q-12 19 9 34"/><path class="greenfill" d="M87 39q-4-19 13-17q10 9-4 20q17-10 23 2q-3 14-24 5z"/><path class="cream" d="M45 83q45 31 91 0q-9 27-45 30q-37-3-46-30z"/>',
- 'STEAK':'<path class="brown" d="M28 70 Q30 37 74 35 Q106 22 141 49 Q159 70 131 91 Q91 111 49 96 Q23 88 28 70Z"/><path class="fine" d="M45 53l81 34 M58 40l70 37 M44 77l78-31"/><path class="gold" d="M132 82q19-8 22 7q-6 13-20 5z"/><path class="redfill" d="M35 99q-8-13 4-16q13 1 9 16z"/><path class="greenfill" d="M24 52q-9-16 4-19q13 5 5 18z"/>',
- 'FRIED CHICKEN':'<path class="gold" d="M43 79 Q27 66 43 49 Q57 36 75 49 L111 80 Q128 91 111 106 Q95 119 79 101Z"/><path class="light" d="M39 58q-12-18 5-23q19 1 15 20 M103 91q15-17 28-4q8 15-8 24"/><path class="brown" d="M54 57l9 4m-4 9 9 4m-3 8 9 4m25-4 7 4"/><path class="gold" d="M77 38q-3-13 9-16q14 3 9 17"/>',
- 'CHEESE BURGER':'<path class="gold" d="M35 53 Q41 19 90 20 Q139 20 145 53Z"/><path class="fine" d="M53 39l4-3m20-7 4 4m24-3 5 4"/><path class="cream" d="M33 55h114v12H33z"/><path class="greenfill" d="M31 67q18-12 37 0q18-12 37 0q18-12 43 0l-6 9H36z"/><path class="redfill" d="M34 76h111l-12 9H44z"/><path class="gold" d="M37 86h106q-5 20-53 20q-47 0-53-20Z"/><path class="brown" d="M37 76q54-10 106 0l-4 10H41z"/>',
- 'CHAR SIU RICE':'<path class="cream" d="M28 68 Q90 112 152 68 Q141 113 90 119 Q39 112 28 68Z"/><ellipse class="light" cx="90" cy="67" rx="61" ry="27"/><path class="redfill" d="M49 61q-3-20 15-20q17 5 9 23z M82 58q-1-20 18-18q16 7 7 25z M112 64q1-18 17-14q14 10 3 23z"/><path class="cream" d="M103 42a14 14 0 1 1 28 0a14 14 0 1 1-28 0z"/><circle class="gold" cx="117" cy="42" r="7"/>',
- 'LEMON TEA':'<path class="cream" d="M54 31h68l-9 82H64z"/><path class="gold" d="M59 58h58l-7 51H67z"/><path class="fine" d="M71 42l8 61m25-61-4 61"/><path class="light" d="M112 30q18-17 29 1q-2 20-23 17q-14-4-6-18z"/><circle class="cream" cx="121" cy="31" r="10"/><path class="fine" d="M121 21v20m-10-10h20"/><path class="brown" d="M94 20l8-4 23 69-7 3z"/>',
- 'STRAWBERRY MILKSHAKE':'<path class="cream" d="M54 38h73l-10 76H65z"/><path class="redfill" d="M60 56h61l-8 53H68z"/><path class="light" d="M60 50q31-18 62 0l-2 13H60z"/><path class="brown" d="M93 15l7-2 12 57-7 2z"/><path class="redfill" d="M75 35q-4-17 11-20q16 7 5 22q-8 9-16-2z"/><path class="greenfill" d="M83 19q-7-13 3-14q8 5 2 12q10-8 14 0q-4 8-15 5z"/>',
- 'ORANGE JUICE':'<path class="cream" d="M53 35h73l-9 78H64z"/><path class="gold" d="M59 59h61l-8 50H67z"/><path class="light" d="M112 37q20-14 28 5q-4 20-24 15q-14-8-4-20z"/><circle class="cream" cx="123" cy="44" r="11"/><path class="fine" d="M123 33v22m-11-11h22m-19-8 16 16m0-16-16 16"/><path class="brown" d="M90 18l6-2 21 68-6 2z"/>',
- 'ICED AMERICANO':'<path class="cream" d="M52 35h76l-10 78H63z"/><path class="brown" d="M59 59h63l-8 50H67z"/><path class="light" d="M68 65l17-8 12 13-16 11z M98 83l15-9 7 13-15 9z"/><path class="brown" d="M94 17l7-2 18 70-7 2z"/><path class="fine" d="M68 91l7 3m24-10 8 3"/>',
- 'STRAWBERRY CAKE':'<path class="cream" d="M34 94l55-62 57 62z"/><path class="gold" d="M34 94h112v13H34z"/><path class="redfill" d="M47 80h87l-11 11H37z"/><path class="cream" d="M39 69l50-32 48 32z"/><path class="light" d="M80 36q-2-18 13-19q17 6 5 22q-8 9-18-3z"/><path class="greenfill" d="M90 20q-9-13 1-15q8 5 2 12q12-7 15 2q-5 8-18 5z"/>',
- 'DONUT':'<ellipse class="brown" cx="90" cy="72" rx="62" ry="39"/><ellipse class="redfill" cx="90" cy="63" rx="57" ry="34"/><ellipse cx="90" cy="65" rx="19" ry="13" fill="#68452d" stroke="#59432b" stroke-width="3"/><path class="light" d="M48 57q15-27 40-25q26-2 44 19q-12 16-34 11q-27-13-50 0z"/><path class="fine" d="M60 52l5 4m19-14 5 4m27 5 6 4m-47 23 5 3m34-1 5 3"/>',
- 'ICE CREAM':'<path class="gold" d="M55 66l35 57 35-57z"/><path class="fine" d="M67 84l40 25m-29-40 34 23"/><circle class="cream" cx="90" cy="53" r="34"/><path class="light" d="M62 55q4-28 30-28q23 0 28 26q-22 11-58 2z"/><path class="fine" d="M73 46q16-10 31 0"/>',
- 'STRAWBERRY WAFFLE':'<path class="gold" d="M34 68l76-18 42 35-78 22z"/><path class="fine" d="M48 68l35 29m-12-32 36 29m-12-40 36 30m-65-9 78-19m-65 36 77-20"/><path class="cream" d="M57 49q28-22 52 0l-7 16H63z"/><path class="redfill" d="M111 65q-6-17 9-21q17 5 8 21q-9 8-17 0z M132 81q-4-14 9-17q14 7 6 19q-9 6-15-2z"/><path class="greenfill" d="M121 47q-7-12 2-14q9 5 3 12q11-8 14 1q-5 8-18 5z"/>'
- };
- return base+(art[name]||art['SALAD'])+end
-}
-function makeCards(){const next=[];CATEGORIES.forEach(cat=>{const pool=shuffleArray(menu[cat.id]);pool.slice(0,4).forEach((item,i)=>{const original=cat.defaults.indexOf(item);const artIndex=original>=0?original:i;next.push({id:cat.id+'-'+i,category:cat,item,art:cat.art[artIndex%cat.art.length],english:cat.english[artIndex%cat.english.length],flipped:false})})});cards=shuffleArray(next)}
-function cardArtPosition(name){
- const col={
-  'SALAD':0,'PIZZA':1,'MUSHROOM RISOTTO':2,'PESTO PASTA':3,
-  'STEAK':0,'FRIED CHICKEN':1,'CHEESE BURGER':2,'CHAR SIU RICE':3,
-  'LEMON TEA':0,'STRAWBERRY MILKSHAKE':1,'ORANGE JUICE':2,'ICED AMERICANO':3,
-  'STRAWBERRY CAKE':0,'DONUT':1,'ICE CREAM':2,'STRAWBERRY WAFFLE':3
- }[name];
- const row={
-  'SALAD':0,'PIZZA':0,'MUSHROOM RISOTTO':0,'PESTO PASTA':0,
-  'STEAK':1,'FRIED CHICKEN':1,'CHEESE BURGER':1,'CHAR SIU RICE':1,
-  'LEMON TEA':2,'STRAWBERRY MILKSHAKE':2,'ORANGE JUICE':2,'ICED AMERICANO':2,
-  'STRAWBERRY CAKE':3,'DONUT':3,'ICE CREAM':3,'STRAWBERRY WAFFLE':3
- }[name];
- const x=['3.8%','33.4%','63.3%','93.1%'][col??0];
- const y=['0%','33.1%','65%','96.7%'][row??0];
- return x+' '+y
-}
-function arrangeCards(){
- const area=document.getElementById('cardsArea');area.innerHTML='<div class="selected-tray" id="selectedTray"><div class="tray-label">YOUR PICKS</div></div>';
- const mobile=window.matchMedia('(max-width:680px)').matches;
- const spots=shuffleArray(Array.from({length:16},(_,i)=>({x:7+(i%4)*15.5+(Math.random()*5-2.5),y:12+Math.floor(i/4)*22+(Math.random()*8-4)})));
- cards.forEach((card,i)=>{
-  const btn=document.createElement('button');btn.className='food-card '+card.category.color;btn.type='button';btn.setAttribute('aria-label','翻开'+card.category.zh+'卡牌');
-  const size=(mobile?19:15)+(Math.random()*2-1);
-  btn.style.position='absolute';btn.style.width=size+'%';btn.style.left=Math.max(1,Math.min(68-size,spots[i].x-size/2))+'%';btn.style.top=Math.max(2,Math.min(78,spots[i].y-12))+'%';
-  btn.style.setProperty('--tilt',(Math.random()*22-11).toFixed(1)+'deg');btn.style.transform='rotate(var(--tilt)) scale('+(0.96+Math.random()*.08).toFixed(2)+')';btn.style.zIndex=String(2+Math.floor(Math.random()*16));
-  btn.dataset.homeLeft=btn.style.left;btn.dataset.homeTop=btn.style.top;btn.dataset.homeWidth=btn.style.width;btn.dataset.homeTransform=btn.style.transform;
-  btn.innerHTML='<span class="card-inner"><span class="card-face card-back"><span class="suit-name"></span><span class="suit-small">PICK YOUR LUCK<br>EAT!</span></span><span class="card-face card-front"><span class="reference-art"></span></span></span>';
-  btn.querySelector('.suit-name').textContent=card.category.name;
-  btn.querySelector('.reference-art').style.backgroundPosition=cardArtPosition(card.english);
-  btn.addEventListener('click',()=>flipCard(card.id,btn));area.appendChild(btn)
- })
-}
-async function flipCard(id,el){
- const card=cards.find(c=>c.id===id);if(!card||card.flipped||el.classList.contains('showcasing'))return;
- card.flipped=true;el.classList.add('showcasing');el.setAttribute('aria-label',card.item+'，正在展示');
- const area=document.getElementById('cardsArea'),tray=document.getElementById('selectedTray'),rect=area.getBoundingClientRect();
- el.style.left=((rect.width*.42-el.offsetWidth*.5)/rect.width*100)+'%';el.style.top=((rect.height*.42-el.offsetHeight*.5)/rect.height*100)+'%';el.style.width='30%';el.style.transform='rotate(0deg) scale(1.04)';el.style.zIndex='200';
- await new Promise(r=>setTimeout(r,560));el.classList.add('flipped');
- await new Promise(r=>setTimeout(r,1450));
- el.classList.remove('showcasing');el.classList.add('selected-card');
- const index=cards.filter(c=>c.flipped).length-1;
- el.style.position='relative';el.style.left='auto';el.style.top='auto';el.style.width='86%';el.style.height='auto';el.style.transform='rotate(0deg) scale(1)';el.style.zIndex=String(100+index);
- tray.appendChild(el);tray.classList.add('has-picks');showToast(card.item,card.category.zh)
-}
-function showToast(name,category){const t=document.getElementById('resultToast');document.getElementById('resultName').textContent=name+' · '+category;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800)}
-function renderMenu(){const root=document.getElementById('menuSections');root.innerHTML='';let total=0;CATEGORIES.forEach(cat=>{const section=document.createElement('section');section.className='category';section.style.setProperty('--cat','var(--'+cat.color+')');const head=document.createElement('div');head.className='category-head';head.innerHTML='<span class="category-name">'+cat.name+'</span><span class="category-count">'+menu[cat.id].length+' ITEMS</span>';section.appendChild(head);const list=document.createElement('ul');list.className='dish-list';menu[cat.id].forEach((dish,index)=>{total++;const li=document.createElement('li');li.className='dish-row';const label=document.createElement('span');label.className='dish-label';label.textContent=dish;const edit=document.createElement('button');edit.className='mini-action';edit.type='button';edit.title='编辑菜品';edit.setAttribute('aria-label','编辑 '+dish);edit.textContent='✎';edit.addEventListener('click',()=>openEditor(cat.id,index));const del=document.createElement('button');del.className='mini-action';del.type='button';del.title='删除菜品';del.setAttribute('aria-label','删除 '+dish);del.textContent='×';del.addEventListener('click',()=>deleteDish(cat.id,index));li.append(label,edit,del);list.appendChild(li)});section.appendChild(list);const add=document.createElement('button');add.className='add-dish';add.type='button';add.textContent='+ ADD A DISH';add.addEventListener('click',()=>openEditor(cat.id,null));section.appendChild(add);root.appendChild(section)});document.getElementById('totalItems').textContent=total}
-function openEditor(category,index){editing={category,index};const cat=CATEGORIES.find(c=>c.id===category);document.getElementById('modalTitle').textContent=index===null?'Add a little something':'Change this dish';document.getElementById('modalDescription').textContent=cat.name+' · '+(index===null?'ADD TO YOUR MENU':'EDIT MENU ITEM');document.getElementById('dishInput').value=index===null?'':menu[category][index];document.getElementById('editModal').classList.add('open');setTimeout(()=>document.getElementById('dishInput').focus(),30)}
-function closeEditor(){document.getElementById('editModal').classList.remove('open');editing=null}
-document.getElementById('editForm').addEventListener('submit',e=>{e.preventDefault();if(!editing)return;const v=document.getElementById('dishInput').value.trim();if(!v)return;const c=editing.category,i=editing.index;if(i===null)menu[c].push(v);else menu[c][i]=v;saveMenu();renderMenu();makeCards();arrangeCards();closeEditor()});
-function deleteDish(c,i){if(menu[c].length===1){alert('每个类别至少保留一道菜哦！');return}if(!confirm('确定从菜单中删除这道菜吗？'))return;menu[c].splice(i,1);saveMenu();renderMenu();makeCards();arrangeCards()}
-function clearPlate(){
- const area=document.getElementById('cardsArea'),tray=document.getElementById('selectedTray');if(tray)tray.classList.remove('has-picks');
- document.querySelectorAll('.food-card').forEach(el=>{el.classList.remove('flipped','selected-card','showcasing');el.style.position='absolute';el.style.height='';el.style.width=el.dataset.homeWidth;el.style.left=el.dataset.homeLeft;el.style.top=el.dataset.homeTop;el.style.transform=el.dataset.homeTransform;el.style.zIndex='';area.appendChild(el)})
-}
-function shuffleAll(){clearPlate();makeCards();arrangeCards();document.getElementById('resultToast').classList.remove('show')}
-function resetCards(){cards.forEach(c=>c.flipped=false);clearPlate();document.getElementById('resultToast').classList.remove('show')}
-document.getElementById('shuffleBtn').addEventListener('click',shuffleAll);document.getElementById('shuffleReceiptBtn').addEventListener('click',shuffleAll);document.getElementById('resetDrawBtn').addEventListener('click',resetCards);document.getElementById('cancelEdit').addEventListener('click',closeEditor);document.getElementById('editModal').addEventListener('click',e=>{if(e.target.id==='editModal')closeEditor()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEditor()});document.getElementById('restoreBtn').addEventListener('click',()=>{if(!confirm('恢复成初始菜单？这会覆盖你编辑过的菜单。'))return;menu=cloneDefaults();saveMenu();renderMenu();shuffleAll()});document.getElementById('dateLabel').textContent=new Intl.DateTimeFormat('zh-CN',{month:'2-digit',day:'2-digit'}).format(new Date());window.addEventListener('resize',()=>{clearTimeout(window.__resizeTimer);window.__resizeTimer=setTimeout(arrangeCards,150)});makeCards();arrangeCards();renderMenu();
+const $=id=>document.getElementById(id), MK='eat-eat-eat-menu-v1', DK='eat-eat-eat-draw-v2';
+const defaults=()=>Object.fromEntries(CATEGORIES.map(c=>[c.id,[...c.defaults]]));
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let menu=read(MK);if(!menu||!CATEGORIES.every(c=>Array.isArray(menu[c.id])&&menu[c.id].length&&menu[c.id].every(x=>typeof x==='string'&&x.trim())))menu=defaults();
+let state=read(DK), generation=0, editing=null, pending=new Set();
+const cat=id=>CATEGORIES.find(c=>c.id===id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function deal(){const cards=CATEGORIES.flatMap(c=>{let pool=shuffle(menu[c.id]),items=[];while(items.length<4){items.push(...pool);pool=shuffle(menu[c.id])}return items.slice(0,4).map((item,i)=>({id:c.id+'-'+i,category:c.id,item,tilt:Math.random()*12-6,x:Math.random()*5-2.5,y:Math.random()*5-2.5}))});return {cards:shuffle(cards),picks:[]}}
+function valid(s){return s&&Array.isArray(s.cards)&&s.cards.length===16&&new Set(s.cards.map(c=>c.id)).size===16&&s.cards.every(c=>cat(c.category)&&menu[c.category].includes(c.item)&&Number.isFinite(c.tilt)&&Number.isFinite(c.x)&&Number.isFinite(c.y))&&Array.isArray(s.picks)&&new Set(s.picks).size===s.picks.length&&s.picks.every(id=>s.cards.some(c=>c.id===id))}
+if(!valid(state))state=deal();
+const sheet=new Image();sheet.src='food-card-reference.png';
+const cropX=[.038,.334,.633,.931],cropY=[0,.331,.65,.967];
+function paint(canvas,row,col){const draw=()=>{if(!canvas.isConnected||!sheet.naturalWidth)return;const w=sheet.naturalWidth,h=sheet.naturalHeight,cw=w/4.58,ch=h/4.11,sx=(w-cw)*cropX[col],sy=(h-ch)*cropY[row];const ctx=canvas.getContext('2d'),scale=Math.min(300/cw,400/ch);ctx.fillStyle='#f3dca8';ctx.fillRect(0,0,300,400);ctx.drawImage(sheet,sx,sy,cw,ch,(300-cw*scale)/2,(400-ch*scale)/2,cw*scale,ch*scale)};if(sheet.complete)queueMicrotask(draw);else sheet.addEventListener('load',draw,{once:true})}
+function cardElement(c,picked=false){const category=cat(c.category),btn=document.createElement(picked?'div':'button');btn.className='card'+(picked?' flipped':'');if(!picked){btn.type='button';btn.setAttribute('aria-label','翻开'+category.zh+'卡牌');btn.addEventListener('click',()=>reveal(c,btn))}btn.style.setProperty('--suit','var(--'+category.color+')');btn.style.setProperty('--tilt',c.tilt+'deg');btn.style.setProperty('--x',c.x+'%');btn.style.setProperty('--y',c.y+'%');btn.innerHTML='<span class="card-inner"><span class="face back"><span class="star">✦</span><strong></strong><small> P I C K  /  L U C K </small><span class="star">✦</span></span><span class="face front"></span></span>';btn.querySelector('strong').textContent=category.name;const front=btn.querySelector('.front'),index=category.defaults.indexOf(c.item);if(index!==-1){const canvas=document.createElement('canvas');canvas.width=300;canvas.height=400;canvas.setAttribute('aria-label',c.item);front.append(canvas);paint(canvas,CATEGORIES.indexOf(category),index)}else{const custom=document.createElement('span');custom.className='custom-art';custom.innerHTML='<small>TODAY’S SPECIAL</small><span>✦</span><strong></strong><small></small>';custom.querySelector('strong').textContent=c.item;custom.querySelector('small:last-child').textContent=category.zh;front.append(custom)}return btn}
+function appendPick(c){const wrap=document.createElement('div');wrap.className='picked-item';const label=document.createElement('p');label.className='picked-name';label.textContent=c.item;wrap.append(cardElement(c,true),label);$('picks').append(wrap)}
+function persist(){write(DK,state);$('pickStatus').textContent=state.picks.length+' / 16'}
+function render(){generation++;pending.clear();$('deck').replaceChildren();$('picks').replaceChildren();for(const c of state.cards){const slot=document.createElement('div');slot.className='slot';if(!state.picks.includes(c.id))slot.append(cardElement(c));$('deck').append(slot)}for(const id of state.picks)appendPick(state.cards.find(c=>c.id===id));persist()}
+function reveal(c,el){if(state.picks.includes(c.id)||el.classList.contains('revealing'))return;const token=generation;state.picks.push(c.id);pending.add(c.id);persist();el.classList.add('revealing','flipped');el.disabled=true;el.setAttribute('aria-label',c.item);const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:650;setTimeout(()=>{if(token!==generation)return;el.remove();pending.delete(c.id);$('picks').replaceChildren();for(const id of state.picks){if(!pending.has(id))appendPick(state.cards.find(x=>x.id===id))}},delay)}
+function redeal(){state=deal();render()}
+function menuChanged(){write(MK,menu);renderMenu();redeal()}
+function renderMenu(){const root=$('menu');root.replaceChildren();let count=0;for(const c of CATEGORIES){const sec=document.createElement('section');sec.className='category';sec.style.setProperty('--suit','var(--'+c.color+')');const head=document.createElement('div');head.className='category-head';head.innerHTML='<span></span><span></span>';head.firstChild.textContent=c.zh+' / '+c.name;head.lastChild.textContent=menu[c.id].length;sec.append(head);menu[c.id].forEach((dish,i)=>{count++;const row=document.createElement('div');row.className='dish-row';const name=document.createElement('span');name.className='dish-name';name.textContent=dish;const edit=document.createElement('button'),del=document.createElement('button');for(const b of [edit,del]){b.type='button';b.className='mini'}edit.textContent='✎';edit.setAttribute('aria-label','编辑 '+dish);edit.onclick=()=>openEditor(c.id,i);del.textContent='×';del.setAttribute('aria-label','删除 '+dish);del.onclick=()=>{if(menu[c.id].length===1){alert('每个类别至少保留一道菜。');return}if(confirm('删除 '+dish+'？')){menu[c.id].splice(i,1);menuChanged()}};row.append(name,edit,del);sec.append(row)});const add=document.createElement('button');add.type='button';add.className='add';add.textContent='+ ADD A DISH';add.onclick=()=>openEditor(c.id,null);sec.append(add);root.append(sec)}$('total').textContent=count}
+function openEditor(id,index){editing={id,index};$('editTitle').textContent=index===null?'Add a little something':'Replace this dish';$('name').value=index===null?'':menu[id][index];$('editor').showModal();$('name').focus()}
+$('form').onsubmit=e=>{e.preventDefault();const item=$('name').value.trim();if(!item||!editing)return;const {id,index}=editing;if(index===null)menu[id].push(item);else menu[id][index]=item;$('editor').close();menuChanged()};$('cancel').onclick=()=>$('editor').close();$('shuffle').onclick=redeal;$('reset').onclick=()=>{state.picks=[];render()};$('restore').onclick=()=>{if(confirm('恢复初始菜单？')){menu=defaults();menuChanged()}};$('date').textContent=new Intl.DateTimeFormat('zh-CN',{month:'2-digit',day:'2-digit'}).format(new Date());renderMenu();render();
 </script></body></html>
