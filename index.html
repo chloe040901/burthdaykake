@@ -85,6 +85,13 @@
 @media(max-width:900px){.table-wrap{min-height:1000px}.cards-area{right:285px}.tabletop-receipt{width:240px;right:18px}}
 @media(max-width:680px){.table-wrap{min-height:1420px}.cards-area{inset:62px 8px 650px 8px}.tabletop-receipt{top:auto;left:12px;right:12px;bottom:74px;width:auto;height:550px;max-height:none;padding:17px 16px 25px}.table-bottom{right:10px;bottom:10px;left:10px;justify-content:flex-end}.action-row{gap:6px}.retro-btn{padding:8px 9px;font-size:9px}.selected-tray{width:58%;height:65%}.suit-name{font-size:11px}.suit-small{font-size:7px}}
 
+
+/* Exact artwork crops from the user's 4x4 reference sheet */
+.food-card{aspect-ratio:1.2/1}
+.card-front{padding:0!important;background:transparent!important;border:0!important;border-radius:8px!important}
+.card-front:before{display:none!important}
+.reference-art{position:absolute;inset:0;display:block;background-image:url('food-card-reference.png');background-size:458% 411%;background-repeat:no-repeat;border-radius:8px}
+
 </style></head><body>
 <header class="topbar"><div class="brand"><div class="brand-mark">E!</div><div><div class="brand-name">EAT! EAT! EAT!</div><div class="brand-sub">A LITTLE GAME FOR BIG APPETITES</div></div></div><div class="top-stamp">EST. 1955 · OPEN ALL DAY</div></header>
 <main><section class="intro"><div><div class="eyebrow">TODAY'S SPECIAL / NO. 016</div><h1>What's on the menu?</h1></div><p>Feeling hungry but can't decide?<br>Pick a card. Let the table decide.</p></section>
@@ -128,6 +135,23 @@ function foodIllustration(name){
  return base+(art[name]||art['SALAD'])+end
 }
 function makeCards(){const next=[];CATEGORIES.forEach(cat=>{const pool=shuffleArray(menu[cat.id]);pool.slice(0,4).forEach((item,i)=>{const original=cat.defaults.indexOf(item);const artIndex=original>=0?original:i;next.push({id:cat.id+'-'+i,category:cat,item,art:cat.art[artIndex%cat.art.length],english:cat.english[artIndex%cat.english.length],flipped:false})})});cards=shuffleArray(next)}
+function cardArtPosition(name){
+ const col={
+  'SALAD':0,'PIZZA':1,'MUSHROOM RISOTTO':2,'PESTO PASTA':3,
+  'STEAK':0,'FRIED CHICKEN':1,'CHEESE BURGER':2,'CHAR SIU RICE':3,
+  'LEMON TEA':0,'STRAWBERRY MILKSHAKE':1,'ORANGE JUICE':2,'ICED AMERICANO':3,
+  'STRAWBERRY CAKE':0,'DONUT':1,'ICE CREAM':2,'STRAWBERRY WAFFLE':3
+ }[name];
+ const row={
+  'SALAD':0,'PIZZA':0,'MUSHROOM RISOTTO':0,'PESTO PASTA':0,
+  'STEAK':1,'FRIED CHICKEN':1,'CHEESE BURGER':1,'CHAR SIU RICE':1,
+  'LEMON TEA':2,'STRAWBERRY MILKSHAKE':2,'ORANGE JUICE':2,'ICED AMERICANO':2,
+  'STRAWBERRY CAKE':3,'DONUT':3,'ICE CREAM':3,'STRAWBERRY WAFFLE':3
+ }[name];
+ const x=['3.8%','33.4%','63.3%','93.1%'][col??0];
+ const y=['0%','33.1%','65%','96.7%'][row??0];
+ return x+' '+y
+}
 function arrangeCards(){
  const area=document.getElementById('cardsArea');area.innerHTML='<div class="selected-tray" id="selectedTray"><div class="tray-label">YOUR PICKS</div></div>';
  const mobile=window.matchMedia('(max-width:680px)').matches;
@@ -138,8 +162,9 @@ function arrangeCards(){
   btn.style.width=size+'%';btn.style.left=Math.max(1,Math.min(79-size,spots[i].x-size/2))+'%';btn.style.top=Math.max(2,Math.min(78,spots[i].y-12))+'%';
   btn.style.setProperty('--tilt',(Math.random()*22-11).toFixed(1)+'deg');btn.style.transform='rotate(var(--tilt)) scale('+(0.96+Math.random()*.08).toFixed(2)+')';btn.style.zIndex=String(2+Math.floor(Math.random()*16));
   btn.dataset.homeLeft=btn.style.left;btn.dataset.homeTop=btn.style.top;btn.dataset.homeWidth=btn.style.width;btn.dataset.homeTransform=btn.style.transform;
-  btn.innerHTML='<span class="card-inner"><span class="card-face card-back"><span class="suit-name"></span><span class="suit-small">PICK YOUR LUCK<br>EAT!</span></span><span class="card-face card-front"><span class="front-title"></span><span class="food-art"></span><span class="front-chinese"></span><span class="food-type"></span></span></span>';
-  btn.querySelector('.suit-name').textContent=card.category.name;btn.querySelector('.front-title').textContent=card.english;btn.querySelector('.food-art').innerHTML=foodIllustration(card.english);btn.querySelector('.front-chinese').textContent=card.item;btn.querySelector('.food-type').textContent=card.category.name;
+  btn.innerHTML='<span class="card-inner"><span class="card-face card-back"><span class="suit-name"></span><span class="suit-small">PICK YOUR LUCK<br>EAT!</span></span><span class="card-face card-front"><span class="reference-art"></span></span></span>';
+  btn.querySelector('.suit-name').textContent=card.category.name;
+  btn.querySelector('.reference-art').style.backgroundPosition=cardArtPosition(card.english);
   btn.addEventListener('click',()=>flipCard(card.id,btn));area.appendChild(btn)
  })
 }
