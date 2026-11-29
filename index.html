@@ -92,6 +92,46 @@
 .card-front:before{display:none!important}
 .reference-art{position:absolute;inset:0;display:block;background-image:url('food-card-reference.png');background-size:458% 411%;background-repeat:no-repeat;border-radius:8px}
 
+
+/* FINAL TABLE SPLIT: left half is the card game, right half is the receipt */
+.layout{display:block!important}
+.table-wrap{min-height:780px!important;position:relative}
+.cards-area{left:14px!important;right:50%!important;top:66px!important;bottom:82px!important;overflow:visible!important}
+.tabletop-receipt{position:absolute!important;left:50%!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;max-width:none!important;height:auto!important;margin:0!important;overflow-y:auto!important;z-index:35!important;padding:26px 20px 24px!important;background:#fff8e9!important;border-left:3px dashed #bfae8e!important;box-shadow:-5px 0 0 rgba(67,43,29,.12)!important}
+.tabletop-receipt:before{content:"";position:absolute;left:9px;top:0;bottom:0;border-left:1px dashed rgba(145,113,78,.38);pointer-events:none}
+.tabletop-receipt .receipt-head,.tabletop-receipt .receipt-meta,.tabletop-receipt .menu-title,#menuSections,.tabletop-receipt .receipt-total,.tabletop-receipt .receipt-footer,.tabletop-receipt .receipt-actions{position:relative;z-index:1}
+.tabletop-receipt .receipt-logo{font-size:clamp(17px,2vw,25px)!important}
+.tabletop-receipt .receipt-head p{margin:5px 0!important}
+.tabletop-receipt #menuSections{padding-bottom:12px}
+.table-bottom{left:14px!important;right:auto!important;bottom:12px!important;width:calc(50% - 28px)!important;justify-content:center!important;z-index:240!important;pointer-events:none}
+.table-bottom>*{pointer-events:auto}
+.action-row{display:flex;gap:8px;justify-content:center;background:rgba(255,248,233,.94);padding:6px 8px;border:1px solid #342b23;box-shadow:3px 3px 0 rgba(40,30,20,.28)}
+.table-hint{display:none!important}
+.food-card{aspect-ratio:3 / 4!important;width:clamp(72px,19%,126px)!important;height:auto!important}
+.card-inner,.card-face,.reference-art{aspect-ratio:3 / 4}
+.card-front{overflow:hidden!important}
+.reference-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background-image:url('food-card-reference.png')!important;background-size:458% 411%!important;background-repeat:no-repeat!important;border-radius:12px!important;background-origin:border-box}
+.selected-tray{left:0!important;top:0!important;width:100%!important;height:58%!important;z-index:110!important;pointer-events:none}
+.selected-tray .selected-card{pointer-events:auto}
+.selected-card{width:22%!important;aspect-ratio:3/4!important}
+.food-card.showcasing{width:32%!important;aspect-ratio:3/4!important}
+@media(max-width:900px){
+ .table-wrap{min-height:900px!important}
+ .tabletop-receipt{padding:20px 13px 20px!important}
+ .cards-area{left:8px!important;right:50%!important}
+ .food-card{width:22%!important}
+}
+@media(max-width:680px){
+ .table-wrap{min-height:1280px!important}
+ .cards-area{left:8px!important;right:8px!important;top:62px!important;bottom:610px!important}
+ .tabletop-receipt{left:0!important;right:0!important;top:auto!important;bottom:72px!important;height:520px!important;padding:20px 18px!important;border-left:0!important;border-top:3px dashed #bfae8e!important}
+ .tabletop-receipt:before{display:none}
+ .table-bottom{left:8px!important;right:8px!important;bottom:10px!important;width:auto!important}
+ .selected-tray{width:100%!important;height:48%!important}
+ .food-card{width:21%!important}
+ .selected-card{width:22%!important}
+}
+
 </style></head><body>
 <header class="topbar"><div class="brand"><div class="brand-mark">E!</div><div><div class="brand-name">EAT! EAT! EAT!</div><div class="brand-sub">A LITTLE GAME FOR BIG APPETITES</div></div></div><div class="top-stamp">EST. 1955 · OPEN ALL DAY</div></header>
 <main><section class="intro"><div><div class="eyebrow">TODAY'S SPECIAL / NO. 016</div><h1>What's on the menu?</h1></div><p>Feeling hungry but can't decide?<br>Pick a card. Let the table decide.</p></section>
