@@ -95,7 +95,7 @@ function foodIllustration(name){
 }
 function makeCards(){const next=[];CATEGORIES.forEach(cat=>{const pool=shuffleArray(menu[cat.id]);pool.slice(0,4).forEach((item,i)=>{const original=cat.defaults.indexOf(item);const artIndex=original>=0?original:i;next.push({id:cat.id+'-'+i,category:cat,item,art:cat.art[artIndex%cat.art.length],english:cat.english[artIndex%cat.english.length],flipped:false})})});cards=shuffleArray(next)}
 function arrangeCards(){
- const area=document.getElementById('cardsArea');area.innerHTML='';
+ const area=document.getElementById('cardsArea');area.innerHTML='<div class="serving-plate" id="servingPlate" aria-label="已选卡牌放置的白色餐盘"><div class="plate-rim"><div class="plate-inner"><span class="plate-center-mark">EAT!<br><small>GOOD FOOD · GOOD MOOD</small></span></div></div><span class="plate-empty">YOUR PICKS<br>GO HERE</span><span class="plate-count"></span></div>';
  const mobile=window.matchMedia('(max-width:680px)').matches;
  const desktopSpots=[[8,13],[31,10],[57,14],[83,12],[17,37],[43,33],[70,39],[91,36],[7,65],[31,61],[57,68],[82,63],[17,88],[43,84],[69,90],[92,85]];
  const mobileSpots=[[10,13],[38,10],[68,14],[94,12],[22,37],[52,34],[82,39],[7,36],[10,65],[40,62],[70,69],[96,65],[22,89],[52,85],[82,91],[7,87]];
