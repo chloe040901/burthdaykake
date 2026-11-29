@@ -132,6 +132,23 @@
  .selected-card{width:22%!important}
 }
 
+
+/* Refined desktop proportions: 75% card table / 25% receipt */
+@media(min-width:681px){
+ .cards-area{left:14px!important;right:25%!important}
+ .tabletop-receipt{left:75%!important;right:0!important;padding:22px 12px 20px!important}
+ .tabletop-receipt:before{left:6px!important}
+ .tabletop-receipt .receipt-logo{font-size:clamp(14px,1.5vw,21px)!important}
+ .tabletop-receipt .receipt-head p{font-size:10px!important}
+ .table-bottom{left:14px!important;width:calc(75% - 28px)!important}
+ .selected-tray{width:100%!important}
+}
+@media(min-width:681px) and (max-width:900px){
+ .tabletop-receipt{padding:18px 8px!important}
+ .tabletop-receipt .receipt-logo{font-size:14px!important}
+ .tabletop-receipt .receipt-head p{font-size:9px!important}
+}
+
 </style></head><body>
 <header class="topbar"><div class="brand"><div class="brand-mark">E!</div><div><div class="brand-name">EAT! EAT! EAT!</div><div class="brand-sub">A LITTLE GAME FOR BIG APPETITES</div></div></div><div class="top-stamp">EST. 1955 · OPEN ALL DAY</div></header>
 <main><section class="intro"><div><div class="eyebrow">TODAY'S SPECIAL / NO. 016</div><h1>What's on the menu?</h1></div><p>Feeling hungry but can't decide?<br>Pick a card. Let the table decide.</p></section>
