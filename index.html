@@ -171,6 +171,22 @@
  .table-bottom{left:8px!important;right:8px!important;bottom:12px!important;width:auto!important}
 }
 
+
+/* Selected cards live in a dedicated vertical lane on the table's right edge.
+   Unrevealed cards stay clustered to the left and are never covered. */
+.cards-area{overflow:visible!important}
+.selected-tray{position:absolute!important;left:auto!important;right:1.5%!important;top:8%!important;bottom:12%!important;width:22%!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:9px!important;padding:25px 2px 8px!important;box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;z-index:120!important;pointer-events:auto!important;scrollbar-width:thin;scrollbar-color:rgba(255,240,210,.65) transparent}
+.selected-tray:before{display:none!important}
+.tray-label{position:absolute!important;left:0!important;right:0!important;top:3px!important;text-align:center!important;font-size:clamp(7px,.65vw,9px)!important;letter-spacing:.7px!important;white-space:nowrap!important}
+.selected-tray .selected-card{position:relative!important;left:auto!important;top:auto!important;width:86%!important;height:auto!important;aspect-ratio:3 / 4!important;flex:0 0 auto!important;margin:0 auto!important;transform:rotate(0deg)!important;z-index:1!important;pointer-events:auto!important}
+.selected-tray .selected-card:hover{transform:scale(1.025)!important;z-index:2!important}
+.cards-area>.food-card:not(.selected-card){max-width:68%!important}
+@media(max-width:680px){
+ .selected-tray{right:1%!important;top:8%!important;bottom:12%!important;width:23%!important;padding-top:22px!important;gap:7px!important}
+ .selected-tray .selected-card{width:90%!important}
+ .tray-label{font-size:6px!important;letter-spacing:.2px!important}
+}
+
 </style></head><body>
 <header class="topbar"><div class="brand"><div class="brand-mark">E!</div><div><div class="brand-name">EAT! EAT! EAT!</div><div class="brand-sub">A LITTLE GAME FOR BIG APPETITES</div></div></div><div class="top-stamp">EST. 1955 · OPEN ALL DAY</div></header>
 <main><section class="intro"><div><div class="eyebrow">TODAY'S SPECIAL / NO. 016</div><h1>What's on the menu?</h1></div><p>Feeling hungry but can't decide?<br>Pick a card. Let the table decide.</p></section>
@@ -234,11 +250,11 @@ function cardArtPosition(name){
 function arrangeCards(){
  const area=document.getElementById('cardsArea');area.innerHTML='<div class="selected-tray" id="selectedTray"><div class="tray-label">YOUR PICKS</div></div>';
  const mobile=window.matchMedia('(max-width:680px)').matches;
- const spots=shuffleArray(Array.from({length:16},(_,i)=>({x:8+(i%4)*19+(Math.random()*8-4),y:12+Math.floor(i/4)*22+(Math.random()*8-4)})));
+ const spots=shuffleArray(Array.from({length:16},(_,i)=>({x:7+(i%4)*15.5+(Math.random()*5-2.5),y:12+Math.floor(i/4)*22+(Math.random()*8-4)})));
  cards.forEach((card,i)=>{
   const btn=document.createElement('button');btn.className='food-card '+card.category.color;btn.type='button';btn.setAttribute('aria-label','翻开'+card.category.zh+'卡牌');
   const size=(mobile?19:15)+(Math.random()*2-1);
-  btn.style.width=size+'%';btn.style.left=Math.max(1,Math.min(79-size,spots[i].x-size/2))+'%';btn.style.top=Math.max(2,Math.min(78,spots[i].y-12))+'%';
+  btn.style.position='absolute';btn.style.width=size+'%';btn.style.left=Math.max(1,Math.min(68-size,spots[i].x-size/2))+'%';btn.style.top=Math.max(2,Math.min(78,spots[i].y-12))+'%';
   btn.style.setProperty('--tilt',(Math.random()*22-11).toFixed(1)+'deg');btn.style.transform='rotate(var(--tilt)) scale('+(0.96+Math.random()*.08).toFixed(2)+')';btn.style.zIndex=String(2+Math.floor(Math.random()*16));
   btn.dataset.homeLeft=btn.style.left;btn.dataset.homeTop=btn.style.top;btn.dataset.homeWidth=btn.style.width;btn.dataset.homeTransform=btn.style.transform;
   btn.innerHTML='<span class="card-inner"><span class="card-face card-back"><span class="suit-name"></span><span class="suit-small">PICK YOUR LUCK<br>EAT!</span></span><span class="card-face card-front"><span class="reference-art"></span></span></span>';
@@ -255,8 +271,8 @@ async function flipCard(id,el){
  await new Promise(r=>setTimeout(r,560));el.classList.add('flipped');
  await new Promise(r=>setTimeout(r,1450));
  el.classList.remove('showcasing');el.classList.add('selected-card');
- const index=cards.filter(c=>c.flipped).length-1,col=index%4,row=Math.floor(index/4);
- el.style.left=(col*23)+'%';el.style.top=(row*24+6)+'%';el.style.width='19%';el.style.transform='rotate('+(-3+(index%4)*2)+'deg) scale(1)';el.style.zIndex=String(100+index);
+ const index=cards.filter(c=>c.flipped).length-1;
+ el.style.position='relative';el.style.left='auto';el.style.top='auto';el.style.width='86%';el.style.height='auto';el.style.transform='rotate(0deg) scale(1)';el.style.zIndex=String(100+index);
  tray.appendChild(el);tray.classList.add('has-picks');showToast(card.item,card.category.zh)
 }
 function showToast(name,category){const t=document.getElementById('resultToast');document.getElementById('resultName').textContent=name+' · '+category;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800)}
@@ -267,7 +283,7 @@ document.getElementById('editForm').addEventListener('submit',e=>{e.preventDefau
 function deleteDish(c,i){if(menu[c].length===1){alert('每个类别至少保留一道菜哦！');return}if(!confirm('确定从菜单中删除这道菜吗？'))return;menu[c].splice(i,1);saveMenu();renderMenu();makeCards();arrangeCards()}
 function clearPlate(){
  const area=document.getElementById('cardsArea'),tray=document.getElementById('selectedTray');if(tray)tray.classList.remove('has-picks');
- document.querySelectorAll('.food-card').forEach(el=>{el.classList.remove('flipped','selected-card','showcasing');el.style.width=el.dataset.homeWidth;el.style.left=el.dataset.homeLeft;el.style.top=el.dataset.homeTop;el.style.transform=el.dataset.homeTransform;el.style.zIndex='';area.appendChild(el)})
+ document.querySelectorAll('.food-card').forEach(el=>{el.classList.remove('flipped','selected-card','showcasing');el.style.position='absolute';el.style.height='';el.style.width=el.dataset.homeWidth;el.style.left=el.dataset.homeLeft;el.style.top=el.dataset.homeTop;el.style.transform=el.dataset.homeTransform;el.style.zIndex='';area.appendChild(el)})
 }
 function shuffleAll(){clearPlate();makeCards();arrangeCards();document.getElementById('resultToast').classList.remove('show')}
 function resetCards(){cards.forEach(c=>c.flipped=false);clearPlate();document.getElementById('resultToast').classList.remove('show')}
