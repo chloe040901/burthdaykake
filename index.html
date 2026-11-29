@@ -50,6 +50,27 @@
 .food-card.on-plate:hover{transform:scale(.72) rotate(0deg)!important}
 @media(max-width:680px){.serving-plate{width:clamp(150px,48%,230px);top:51%}.plate-center-mark{font-size:13px}.plate-center-mark small{font-size:5px}.plate-empty{font-size:7px}.plate-count{font-size:7px}.food-art{height:48%;margin:3px 0}.food-art svg .ink{stroke-width:3.6}}
 
+
+/* No plate: reserve a clear corner for neatly selected cards */
+.serving-plate{display:none!important}
+.selected-tray{position:absolute;left:1%;top:1%;width:43%;height:59%;z-index:30;pointer-events:none}
+.selected-tray:before{content:"";position:absolute;inset:0;border:1px dashed rgba(255,244,216,.5);border-radius:5px;opacity:0;transition:opacity .2s}
+.selected-tray.has-picks:before{opacity:1}
+.tray-label{position:absolute;left:2%;top:0;color:#fff1d5;font:9px 'DM Mono',monospace;letter-spacing:1.3px;text-shadow:1px 1px #633226;opacity:.9}
+.selected-card{pointer-events:auto;filter:drop-shadow(2px 3px 2px rgba(35,24,16,.3))}
+.selected-card:hover{transform:scale(1.04)!important;z-index:90!important}
+.food-card{transition:left .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1),filter .22s ease}
+.cards-area>.food-card:not(.selected-card){z-index:2}
+@media(max-width:680px){
+ .selected-tray{left:1%;top:1%;width:43%;height:59%}
+ .tray-label{font-size:7px;letter-spacing:.8px}
+ .selected-tray .food-card{width:21%!important}
+ .selected-card .front-title{font-size:6px}
+ .selected-card .front-chinese{font-size:8px}
+ .selected-card .food-type{font-size:5px}
+ .selected-card .food-art{height:45%}
+}
+
 </style></head><body>
 <header class="topbar"><div class="brand"><div class="brand-mark">E!</div><div><div class="brand-name">EAT! EAT! EAT!</div><div class="brand-sub">A LITTLE GAME FOR BIG APPETITES</div></div></div><div class="top-stamp">EST. 1955 · OPEN ALL DAY</div></header>
 <main><section class="intro"><div><div class="eyebrow">TODAY'S SPECIAL / NO. 016</div><h1>What's on the menu?</h1></div><p>Feeling hungry but can't decide?<br>Pick a card. Let the table decide.</p></section>
@@ -95,21 +116,22 @@ function foodIllustration(name){
 }
 function makeCards(){const next=[];CATEGORIES.forEach(cat=>{const pool=shuffleArray(menu[cat.id]);pool.slice(0,4).forEach((item,i)=>{const original=cat.defaults.indexOf(item);const artIndex=original>=0?original:i;next.push({id:cat.id+'-'+i,category:cat,item,art:cat.art[artIndex%cat.art.length],english:cat.english[artIndex%cat.english.length],flipped:false})})});cards=shuffleArray(next)}
 function arrangeCards(){
- const area=document.getElementById('cardsArea');area.innerHTML='<div class="serving-plate" id="servingPlate" aria-label="已选卡牌放置的白色餐盘"><div class="plate-rim"><div class="plate-inner"><span class="plate-center-mark">EAT!<br><small>GOOD FOOD · GOOD MOOD</small></span></div></div><span class="plate-empty">YOUR PICKS<br>GO HERE</span><span class="plate-count"></span></div>';
+ const area=document.getElementById('cardsArea');
+ area.innerHTML='<div class="selected-tray" id="selectedTray"><div class="tray-label">YOUR PICKS</div></div>';
  const mobile=window.matchMedia('(max-width:680px)').matches;
- const desktopSpots=[[8,13],[31,10],[57,14],[83,12],[17,37],[43,33],[70,39],[91,36],[7,65],[31,61],[57,68],[82,63],[17,88],[43,84],[69,90],[92,85]];
- const mobileSpots=[[10,13],[38,10],[68,14],[94,12],[22,37],[52,34],[82,39],[7,36],[10,65],[40,62],[70,69],[96,65],[22,89],[52,85],[82,91],[7,87]];
+ const desktopSpots=[[56,14],[76,14],[94,14],[56,40],[76,40],[94,40],[10,66],[30,66],[50,66],[70,66],[90,66],[10,92],[30,92],[50,92],[70,92],[90,92]];
+ const mobileSpots=[[63,14],[89,14],[63,40],[89,40],[11,66],[37,66],[63,66],[89,66],[11,92],[37,92],[63,92],[89,92],[11,40],[37,40],[11,14],[37,14]];
  const spots=shuffleArray(mobile?mobileSpots:desktopSpots);
  cards.forEach((card,i)=>{
   const btn=document.createElement('button');btn.className='food-card '+card.category.color;btn.type='button';btn.setAttribute('aria-label','翻开'+card.category.zh+'卡牌');
-  const size=(mobile?19.5:13.8)+(Math.random()*2.8-1.4);
+  const size=(mobile?17:12.2)+(Math.random()*1.2-.6);
   btn.style.width=size+'%';
-  btn.style.left=Math.max(-2,Math.min(91,spots[i][0]-size/2+(Math.random()*3-1.5)))+'%';
-  btn.style.top=Math.max(0,Math.min(79,spots[i][1]-12+(Math.random()*4-2)))+'%';
-  btn.style.setProperty('--tilt',(Math.random()*34-17).toFixed(1)+'deg');
-  btn.style.transform='rotate(var(--tilt)) scale('+(0.94+Math.random()*.12).toFixed(2)+')';
-  btn.style.zIndex=String(2+Math.floor(Math.random()*16));
-  btn.dataset.homeLeft=btn.style.left;btn.dataset.homeTop=btn.style.top;btn.dataset.homeTransform=btn.style.transform;
+  btn.style.left=Math.max(0,Math.min(100-size,spots[i][0]-size/2+(Math.random()*1.8-.9)))+'%';
+  btn.style.top=Math.max(0,Math.min(100-size*1.34,spots[i][1]-size*1.34/2+(Math.random()*1.5-.75)))+'%';
+  btn.style.setProperty('--tilt',(Math.random()*12-6).toFixed(1)+'deg');
+  btn.style.transform='rotate(var(--tilt)) scale('+(0.97+Math.random()*.05).toFixed(2)+')';
+  btn.style.zIndex=String(2+Math.floor(Math.random()*10));
+  btn.dataset.homeLeft=btn.style.left;btn.dataset.homeTop=btn.style.top;btn.dataset.homeWidth=btn.style.width;btn.dataset.homeTransform=btn.style.transform;
   btn.innerHTML='<span class="card-inner"><span class="card-face card-back"><span class="suit-icon">'+card.category.icon+'</span><span class="suit-name">'+card.category.name+'</span><span class="suit-small">PICK YOUR LUCK · EAT!</span></span><span class="card-face card-front"><span class="front-title"></span><span class="food-art"></span><span class="front-chinese"></span><span class="food-type"></span></span></span>';
   btn.querySelector('.front-title').textContent=card.english;
   btn.querySelector('.food-art').innerHTML=foodIllustration(card.english);
@@ -120,18 +142,12 @@ function arrangeCards(){
 }
 function flipCard(id,el){
  const card=cards.find(c=>c.id===id);if(!card||card.flipped)return;
- card.flipped=true;el.classList.add('flipped','on-plate');el.setAttribute('aria-label',card.item+'，已放到盘子上');
- const area=document.getElementById('cardsArea'),plate=document.getElementById('servingPlate');
- const index=cards.filter(c=>c.flipped).length-1,angle=(-48+(index%9)*12)*Math.PI/180;
- const spread=Math.floor(index/9)*7;
- const centerX=area.clientWidth*.5,centerY=area.clientHeight*.53;
- const dx=Math.sin(angle)*(22+spread),dy=Math.cos(angle)*(15+spread*.35);
- const targetX=centerX+dx-el.offsetWidth*.34,targetY=centerY+dy-el.offsetHeight*.34;
- el.style.left=(targetX/area.clientWidth*100)+'%';el.style.top=(targetY/area.clientHeight*100)+'%';
- el.style.transform='rotate('+(-10+(index%5)*5)+'deg) scale(.68)';
- el.style.zIndex=String(40+index);
- plate.classList.add('has-picks');plate.querySelector('.plate-empty').hidden=true;
- plate.querySelector('.plate-count').textContent=cards.filter(c=>c.flipped).length+' PICKED';
+ card.flipped=true;el.classList.add('flipped','selected-card');el.setAttribute('aria-label',card.item+'，已选中');
+ const tray=document.getElementById('selectedTray');
+ const index=cards.filter(c=>c.flipped).length-1,col=index%4,row=Math.floor(index/4);
+ el.style.left=(col*24)+'%';el.style.top=(row*22+5)+'%';el.style.width='21%';
+ el.style.transform='rotate('+(-2+(index%3)*2)+'deg) scale(1)';el.style.zIndex=String(50+index);
+ tray.appendChild(el);tray.classList.add('has-picks');
  showToast(card.item,card.category.zh)
 }
 function showToast(name,category){const t=document.getElementById('resultToast');document.getElementById('resultName').textContent=name+' · '+category;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800)}
@@ -140,7 +156,15 @@ function openEditor(category,index){editing={category,index};const cat=CATEGORIE
 function closeEditor(){document.getElementById('editModal').classList.remove('open');editing=null}
 document.getElementById('editForm').addEventListener('submit',e=>{e.preventDefault();if(!editing)return;const v=document.getElementById('dishInput').value.trim();if(!v)return;const c=editing.category,i=editing.index;if(i===null)menu[c].push(v);else menu[c][i]=v;saveMenu();renderMenu();makeCards();arrangeCards();closeEditor()});
 function deleteDish(c,i){if(menu[c].length===1){alert('每个类别至少保留一道菜哦！');return}if(!confirm('确定从菜单中删除这道菜吗？'))return;menu[c].splice(i,1);saveMenu();renderMenu();makeCards();arrangeCards()}
-function clearPlate(){const plate=document.getElementById('servingPlate');if(plate){plate.classList.remove('has-picks');plate.querySelector('.plate-empty').hidden=false;plate.querySelector('.plate-count').textContent=''}document.querySelectorAll('.food-card').forEach(el=>{el.classList.remove('flipped','on-plate');el.style.left=el.dataset.homeLeft;el.style.top=el.dataset.homeTop;el.style.transform=el.dataset.homeTransform;el.style.zIndex=''})}
+function clearPlate(){
+ const area=document.getElementById('cardsArea'),tray=document.getElementById('selectedTray');
+ if(tray)tray.classList.remove('has-picks');
+ document.querySelectorAll('.food-card').forEach(el=>{
+  el.classList.remove('flipped','selected-card');
+  el.style.width=el.dataset.homeWidth;el.style.left=el.dataset.homeLeft;el.style.top=el.dataset.homeTop;
+  el.style.transform=el.dataset.homeTransform;el.style.zIndex='';area.appendChild(el)
+ })
+}
 function shuffleAll(){clearPlate();makeCards();arrangeCards();document.getElementById('resultToast').classList.remove('show')}
 function resetCards(){cards.forEach(c=>c.flipped=false);clearPlate();document.getElementById('resultToast').classList.remove('show')}
 document.getElementById('shuffleBtn').addEventListener('click',shuffleAll);document.getElementById('shuffleReceiptBtn').addEventListener('click',shuffleAll);document.getElementById('resetDrawBtn').addEventListener('click',resetCards);document.getElementById('cancelEdit').addEventListener('click',closeEditor);document.getElementById('editModal').addEventListener('click',e=>{if(e.target.id==='editModal')closeEditor()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEditor()});document.getElementById('restoreBtn').addEventListener('click',()=>{if(!confirm('恢复成初始菜单？这会覆盖你编辑过的菜单。'))return;menu=cloneDefaults();saveMenu();renderMenu();shuffleAll()});document.getElementById('dateLabel').textContent=new Intl.DateTimeFormat('zh-CN',{month:'2-digit',day:'2-digit'}).format(new Date());window.addEventListener('resize',()=>{clearTimeout(window.__resizeTimer);window.__resizeTimer=setTimeout(arrangeCards,150)});makeCards();arrangeCards();renderMenu();
